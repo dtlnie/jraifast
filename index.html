@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>JraiFast - Từ Điển & Dịch Thuật Việt - Jrai</title>
+  <meta name="description" content="JraiFast - Ứng dụng tra cứu từ điển và dịch thuật hai chiều Tiếng Việt - Tiếng Jrai trên điện thoại. Hỗ trợ phát âm, học từ vựng 10 từ ngẫu nhiên và lưu từ mới." />
+  <meta name="theme-color" content="#F6F5F0" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Comfortaa:wght@400;500;600;700&family=DynaPuff:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Pacifico&family=Patrick+Hand&family=Philosopher:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- ANIMATED CHRISTMAS SNOWFALL LAYER -->
+  <div class="snowfall-layer" aria-hidden="true">
+    <span class="snowflake sf-1"></span><span class="snowflake sf-2"></span>
+    <span class="snowflake sf-3"></span><span class="snowflake sf-4"></span>
+    <span class="snowflake sf-5"></span><span class="snowflake sf-6"></span>
+    <span class="snowflake sf-7"></span><span class="snowflake sf-8"></span>
+    <span class="snowflake sf-9"></span><span class="snowflake sf-10"></span>
+    <span class="snowflake sf-11"></span><span class="snowflake sf-12"></span>
+    <span class="snowflake sf-13"></span><span class="snowflake sf-14"></span>
+    <span class="snowflake sf-15"></span><span class="snowflake sf-16"></span>
+    <span class="snowflake sf-17"></span><span class="snowflake sf-18"></span>
+    <span class="snowflake sf-19"></span><span class="snowflake sf-20"></span>
+    <span class="snowflake sf-21"></span><span class="snowflake sf-22"></span>
+  </div>
+
+  <div id="app-container" class="app-container">
+    <!-- APP HEADER -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="brand-group">
+          <button id="btn-feed-drawer-open" class="header-menu-btn" type="button" aria-label="Mở mục lục và mục đã lưu" title="Mục lục">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <line x1="4" y1="8.5" x2="20" y2="8.5"/>
+              <line x1="4" y1="15.5" x2="15" y2="15.5"/>
+            </svg>
+          </button>
+          <div class="brand-title-wrap">
+            <span id="header-brand-logo" class="header-brand-logo" aria-hidden="true"></span>
+            <span class="brand-title">JraiFast</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-header-notifications" class="header-icon-btn" type="button" aria-label="Thông báo hoạt động" title="Thông báo">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span id="header-notif-dot" class="header-unread-dot hidden" aria-hidden="true"></span>
+          </button>
+
+          <button id="btn-header-messages" class="header-icon-btn" type="button" aria-label="Tin nhắn bạn bè" title="Tin nhắn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="header-unread-dot" class="header-unread-dot hidden" aria-hidden="true"></span>
+          </button>
+
+          <button id="btn-header-settings" class="header-icon-btn header-settings-btn js-open-settings" type="button" aria-label="Cài đặt ứng dụng" title="Cài đặt">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+
+          <button id="btn-theme-toggle" class="theme-toggle-btn celestial-toggle-btn" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện">
+            <span class="ct-sky" aria-hidden="true"></span>
+            <span class="ct-sunset" aria-hidden="true"></span>
+            <span class="ct-stars" aria-hidden="true">
+              <span class="ct-star s1"></span>
+              <span class="ct-star s2"></span>
+              <span class="ct-star s3"></span>
+            </span>
+            <span class="ct-orb" aria-hidden="true">
+              <svg class="ct-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/>
+                <line x1="12" y1="2.2" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="21.8"/>
+                <line x1="5.07" y1="5.07" x2="6.63" y2="6.63"/><line x1="17.37" y1="17.37" x2="18.93" y2="18.93"/>
+                <line x1="2.2" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="21.8" y2="12"/>
+                <line x1="5.07" y1="18.93" x2="6.63" y2="17.37"/><line x1="17.37" y1="6.63" x2="18.93" y2="5.07"/>
+              </svg>
+              <svg class="ct-moon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="main-content">
+      <!-- 1. TAB: TRA TỪ & DỊCH THUẬT (MẶC ĐỊNH) -->
+      <section id="tab-translate" class="tab-panel active">
+        <!-- DIRECTION SWITCHER -->
+        <div class="direction-bar">
+          <div class="lang-selector">
+            <span class="lang-label active" id="source-lang-label">Tiếng Việt</span>
+            <button id="btn-swap-direction" class="swap-btn" aria-label="Đổi chiều dịch" title="Đổi chiều dịch">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4"/>
+              </svg>
+            </button>
+            <span class="lang-label" id="target-lang-label">Tiếng Jrai</span>
+          </div>
+        </div>
+
+        <!-- SEARCH INPUT WRAPPER -->
+        <div class="search-panel">
+          <div class="input-row">
+            <textarea 
+              id="search-input" 
+              class="search-input" 
+              rows="2" 
+              placeholder="Nhập từ hoặc cụm từ..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            ></textarea>
+            <button id="btn-clear-search" class="clear-btn hidden" aria-label="Xóa nội dung" title="Xóa">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div class="search-meta-row">
+            <span class="search-hint" id="typing-indicator">Tìm kiếm tức thì theo thời gian thực</span>
+            <div class="search-meta-tools">
+              <button type="button" id="btn-toggle-jrai-kb-search" class="jrai-kb-trigger-btn" data-open-jrai-kb="search-input" title="Mở bàn phím gõ chữ tiếng Jrai" aria-label="Mở bàn phím tiếng Jrai">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/>
+                  <line x1="6" y1="13" x2="6.01" y2="13"/><line x1="10" y1="13" x2="10.01" y2="13"/><line x1="14" y1="13" x2="14.01" y2="13"/><line x1="18" y1="13" x2="18.01" y2="13"/>
+                  <line x1="8" y1="16" x2="16" y2="16"/>
+                </svg>
+                <span>Bàn phím Jrai</span>
+              </button>
+              <button id="btn-speak-source" class="inline-audio-btn hidden" aria-label="Phát âm từ nguồn" title="Phát âm">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRANSLATION RESULT CARD -->
+        <div id="result-wrapper" class="result-wrapper">
+          <!-- EMPTY PLACEHOLDER -->
+          <div id="result-placeholder" class="empty-state">
+            <div class="empty-text">
+              <div class="empty-head-row">
+                <h2 class="empty-title">Tra cứu hai chiều Việt — Jrai</h2>
+                <span class="dict-stat-meta" id="dictionary-stat-badge">Từ điển song ngữ</span>
+              </div>
+              <p class="empty-desc">Nhập từ vựng ở trên để xem bản dịch chính xác, từ loại và ví dụ ngữ cảnh.</p>
+            </div>
+            
+            <div class="suggested-terms">
+              <span class="suggest-caption">Từ khóa thông dụng</span>
+              <div class="terms-grid" id="quick-tags-container">
+                <button class="term-btn" data-word="xin chào">xin chào</button>
+                <button class="term-btn" data-word="cảm ơn">cảm ơn</button>
+                <button class="term-btn" data-word="cơm">cơm</button>
+                <button class="term-btn" data-word="nhà rông">nhà rông</button>
+                <button class="term-btn" data-word="cồng chiêng">cồng chiêng</button>
+                <button class="term-btn" data-word="yêu">yêu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETAILED RESULT CARD -->
+          <div id="detailed-result-card" class="result-card hidden">
+            <div class="card-top-bar">
+              <span id="result-part-of-speech" class="part-of-speech-label">Danh từ</span>
+              <div class="card-actions">
+                <button id="btn-speak-target" class="text-action-btn" aria-label="Phát âm kết quả" title="Phát âm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <span>Phát âm</span>
+                </button>
+                <button id="btn-copy-target" class="text-action-btn" aria-label="Sao chép" title="Sao chép">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span>Chép</span>
+                </button>
+                <button id="btn-fav-target" class="icon-action-btn" aria-label="Lưu mục yêu thích" title="Lưu mục">
+                  <svg id="fav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-main-output">
+              <h2 id="result-target-word" class="target-heading">khul kơ nơm</h2>
+              <p id="result-source-word" class="source-subheading">Nghĩa gốc: xin chào</p>
+            </div>
+
+            <!-- EXAMPLE SECTION -->
+            <div id="result-example-box" class="example-section">
+              <div class="example-title-row">
+                <span class="example-caption">Ví dụ ngữ cảnh</span>
+                <button id="btn-speak-example" class="example-audio-trigger" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+              </div>
+              <p id="result-example-target" class="example-target-line">Khul kơ nơm abih bang!</p>
+              <p id="result-example-source" class="example-source-line">Xin chào mọi người!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REALTIME SUGGESTIONS -->
+        <div id="suggestions-box" class="suggestions-panel hidden">
+          <div class="suggestions-header">
+            <span>Từ vựng liên quan</span>
+            <span id="suggestions-count" class="count-tag">0</span>
+          </div>
+          <div id="suggestions-list" class="suggestions-list">
+            <!-- Dynamic elements inserted here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TAB: CỘNG ĐỒNG THẢO LUẬN (THREADS STYLE) -->
+      <section id="tab-community" class="tab-panel">
+        <div class="community-container">
+          <!-- COMMUNITY HEADER -->
+          <div class="community-header-bar">
+            <div class="comm-title-wrap">
+              <h2 class="comm-title">Thảo Luận Cộng Đồng</h2>
+              <span class="comm-subtitle">Chia sẻ, giải đáp ngữ nghĩa và giao lưu tiếng Jrai</span>
+            </div>
+            <!-- COMMUNITY SEARCH TRIGGER BAR (OPENS DEDICATED FULL-SCREEN SEARCH PAGE) -->
+            <div class="comm-search-trigger-row">
+              <button type="button" id="btn-open-community-search" class="comm-search-trigger-bar" aria-label="Mở trang tìm kiếm cộng đồng">
+                <span class="comm-search-trigger-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.3" y2="16.3"/>
+                  </svg>
+                </span>
+                <span id="comm-search-trigger-text" class="comm-search-trigger-text">Tìm bài viết, #tag hoặc người dùng...</span>
+                <span class="comm-search-trigger-cta">Tìm kiếm</span>
+              </button>
+            </div>
+            <!-- FEED VIEW SWITCHER (DIRECTLY IN COMMUNITY) -->
+            <div id="comm-feed-tabs" class="comm-feed-tabs" role="tablist" aria-label="Chế độ bảng tin">
+              <button type="button" class="comm-feed-tab active" data-feed-view="all">Dành cho bạn</button>
+              <button type="button" class="comm-feed-tab" data-feed-view="following">Đang theo dõi</button>
+              <button type="button" class="comm-feed-tab" data-feed-view="liked">Đã thích</button>
+              <button type="button" class="comm-feed-tab" data-feed-view="saved">Đã lưu</button>
+            </div>
+            <!-- FILTER TAGS -->
+            <div class="comm-tags-scroll" id="comm-tag-filter-list">
+              <button class="comm-filter-pill active" data-tag="all">Tất cả</button>
+              <button class="comm-filter-pill" data-tag="hỏi-đáp">#hỏi-đáp</button>
+              <button class="comm-filter-pill" data-tag="dịch-thuật">#dịch-thuật</button>
+              <button class="comm-filter-pill" data-tag="ngữ-pháp">#ngữ-pháp</button>
+              <button class="comm-filter-pill" data-tag="văn-hóa">#văn-hóa</button>
+              <button class="comm-filter-pill" data-tag="giao-lưu">#giao-lưu</button>
+            </div>
+          </div>
+
+          <!-- ACTIVE FEED COLLECTION BANNER -->
+          <div id="feed-view-banner" class="feed-view-banner hidden">
+            <div class="feed-view-banner-meta">
+              <span id="feed-view-banner-title" class="feed-view-banner-title">Dành cho bạn</span>
+              <span id="feed-view-banner-count" class="feed-view-banner-count">0 bài viết</span>
+            </div>
+            <button type="button" id="btn-reset-feed-view" class="btn-secondary-sm">Xem tất cả</button>
+          </div>
+
+          <!-- THREADS COMPOSER CARD -->
+          <div class="threads-composer-card">
+            <div class="composer-top-row">
+              <div class="user-avatar-circle" id="composer-avatar">
+                <svg class="fb-default-avatar-svg" viewBox="0 0 36 36" width="38" height="38">
+                  <circle cx="18" cy="18" r="18" fill="var(--fb-avatar-bg, #e4e6eb)"/>
+                  <circle cx="18" cy="13.5" r="6" fill="var(--fb-avatar-figure, #8a8d91)"/>
+                  <path d="M7.5 30.5c0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5" fill="var(--fb-avatar-figure, #8a8d91)"/>
+                </svg>
+              </div>
+              <div class="composer-input-area">
+                <textarea 
+                  id="threads-input-text" 
+                  class="threads-textarea" 
+                  rows="2" 
+                  maxlength="500" 
+                  placeholder="Bạn muốn chia sẻ điều gì về tiếng Jrai hôm nay?..."
+                ></textarea>
+
+                <div id="threads-media-preview" class="composer-media-preview hidden"></div>
+                <div id="threads-sticker-preview" class="composer-sticker-preview hidden"></div>
+                <input type="file" id="threads-image-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hidden" />
+                <input type="file" id="threads-video-input" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+                
+                <div class="composer-toolbar">
+                  <div class="composer-left-tools">
+                    <div class="composer-tag-selector">
+                      <span class="tag-selector-icon">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                          <line x1="7" y1="7" x2="7.01" y2="7"/>
+                        </svg>
+                      </span>
+                      <select id="threads-composer-tag" class="composer-select">
+                        <option value="hỏi-đáp">#hỏi-đáp</option>
+                        <option value="dịch-thuật">#dịch-thuật</option>
+                        <option value="ngữ-pháp">#ngữ-pháp</option>
+                        <option value="văn-hóa">#văn-hóa</option>
+                        <option value="giao-lưu">#giao-lưu</option>
+                      </select>
+                    </div>
+
+                    <div class="composer-media-btns">
+                      <button type="button" id="btn-attach-thread-images" class="composer-media-btn" title="Đính kèm ảnh (tối đa 4)" aria-label="Đính kèm ảnh">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                          <circle cx="8.5" cy="8.5" r="1.5"/>
+                          <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span>Ảnh</span>
+                      </button>
+                      <button type="button" id="btn-attach-thread-video" class="composer-media-btn" title="Đính kèm video" aria-label="Đính kèm video">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="23 7 16 12 23 17 23 7"/>
+                          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                        <span>Video</span>
+                      </button>
+                      <button type="button" id="btn-attach-thread-sticker" class="composer-media-btn" title="Chọn nhãn dán" aria-label="Chọn nhãn dán">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10"/>
+                          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                          <line x1="9" y1="9" x2="9.01" y2="9"/>
+                          <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                        <span>Nhãn dán</span>
+                      </button>
+                      <button type="button" class="composer-media-btn" data-open-jrai-kb="threads-input-text" title="Mở bàn phím tiếng Jrai" aria-label="Mở bàn phím tiếng Jrai">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="5" width="20" height="14" rx="2"/>
+                          <line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/>
+                          <line x1="8" y1="15" x2="16" y2="15"/>
+                        </svg>
+                        <span>Jrai</span>
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div class="composer-actions">
+                    <span id="threads-char-count" class="char-count">0/500</span>
+                    <button id="btn-post-thread" class="btn-threads-publish">
+                      <span>Đăng bài</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- THREADS FEED TIMELINE -->
+          <div id="threads-feed-list" class="threads-feed-list">
+            <!-- Dynamic Thread Posts rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TAB: BẢNG VÀNG ĐÓNG GÓP -->
+      <section id="tab-leaderboard" class="tab-panel">
+        <div class="leaderboard-glass-container">
+          <!-- LEADERBOARD HEADER & PODIUM -->
+          <div class="lb-glass-banner">
+            <div class="lb-glass-header-top">
+              <div class="lb-title-block">
+                <h2 class="lb-glass-title">Bảng Vàng Đóng Góp</h2>
+                <span class="lb-kicker-text">Ghi nhận thành viên đóng góp từ vựng tích cực</span>
+              </div>
+              
+              <!-- ADMIN EDIT SHORTCUT BUTTON (VISIBLE FOR ADMIN) -->
+              <button id="btn-admin-manage-scores" class="btn-admin-glass-action hidden" title="Admin: Chỉnh sửa điểm & Bảng xếp hạng">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+                <span>Chỉnh sửa điểm BXH</span>
+              </button>
+            </div>
+
+            <!-- LEADERBOARD PERIOD SWITCHER -->
+            <div class="lb-glass-tabs">
+              <button class="lb-glass-tab-btn active" id="btn-lb-monthly" data-period="month">
+                <span>Tháng <span id="lb-current-month-display">12/2026</span></span>
+              </button>
+              <button class="lb-glass-tab-btn" id="btn-lb-alltime" data-period="all">
+                <span>Toàn thời gian</span>
+              </button>
+            </div>
+
+            <!-- TOP 3 PODIUM (#2, #1, #3) -->
+            <div class="lb-glass-podium-row" id="lb-podium-root">
+              <!-- Rendered by app.js: #2, #1, #3 blocks -->
+            </div>
+          </div>
+
+          <!-- USER CURRENT RANK STRIP -->
+          <div class="user-my-rank-banner" id="user-my-rank-banner">
+            <div class="my-rank-info">
+              <span class="my-rank-badge" id="my-rank-number">#--</span>
+              <div class="my-rank-meta">
+                <span class="my-rank-name" id="my-rank-name">Chưa đăng nhập</span>
+                <span class="my-rank-detail" id="my-rank-detail">Đăng nhập để nhận điểm và ghi danh</span>
+              </div>
+            </div>
+            <button id="btn-goto-add-word" class="btn-rank-action">
+              <span>+ Đóng góp từ</span>
+            </button>
+          </div>
+
+          <!-- RANK LIST TABLE -->
+          <div class="lb-glass-table-wrapper">
+            <div class="lb-glass-table-head">
+              <span class="col-rank">Hạng</span>
+              <span class="col-name">Thành viên</span>
+              <span class="col-points">Điểm</span>
+            </div>
+            <div id="lb-rank-list-items" class="lb-glass-table-body">
+              <!-- Dynamically populated rows: 01, 02, 03... -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TAB: KHÁM PHÁ (TỪ ĐIỂN MỤC LỤC & LUYỆN TẬP 10 TỪ) -->
+      <section id="tab-learn" class="tab-panel">
+        <div class="content-card">
+          <!-- SUB-NAVIGATION BAR FOR LEARN HUB -->
+          <div class="learn-subnav">
+            <button class="learn-sub-tab active" id="btn-sub-browse" data-sub="browse">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Mục lục từ điển</span>
+            </button>
+            <button class="learn-sub-tab" id="btn-sub-quiz" data-sub="quiz">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/>
+              </svg>
+              <span>Luyện tập 10 từ</span>
+            </button>
+          </div>
+
+          <!-- SUB-VIEW 1: MỤC LỤC TỪ ĐIỂN -->
+          <div id="subview-browse" class="learn-subview active">
+            <div class="panel-header">
+              <h2 class="panel-title">Mục Lục Từ Vựng</h2>
+              <p class="panel-desc">Toàn bộ kho dữ liệu từ điển đối chiếu Việt — Jrai.</p>
+            </div>
+
+            <div class="filter-bar">
+              <input 
+                type="text" 
+                id="browse-filter-input" 
+                class="filter-search-input" 
+                placeholder="Lọc từ trong danh sách..." 
+              />
+              <select id="browse-category-select" class="filter-dropdown">
+                <option value="all">Tất cả loại từ</option>
+                <option value="Danh từ">Danh từ</option>
+                <option value="Động từ">Động từ</option>
+                <option value="Tính từ">Tính từ</option>
+                <option value="Số từ">Số từ</option>
+                <option value="Thán từ">Thán từ</option>
+                <option value="Đại từ">Đại từ</option>
+                <option value="Cụm từ">Cụm từ</option>
+              </select>
+            </div>
+
+            <div class="list-summary">
+              <span id="browse-total-count" class="summary-count">Hiển thị: 0 từ</span>
+              <span class="status-indicator">Đồng bộ</span>
+            </div>
+
+            <div id="browse-dictionary-list" class="words-table">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 2: LUYỆN TẬP GHI NHỚ 10 TỪ (2 GIAI ĐOẠN: GHI NHỚ -> ĐIỀN TỪ CÒN THIẾU) -->
+          <div id="subview-quiz" class="learn-subview hidden">
+            <!-- QUIZ INTRO SCREEN -->
+            <div id="quiz-intro-screen" class="quiz-screen active">
+              <div class="quiz-hero">
+                <h2 class="panel-title">Luyện Tập Ghi Nhớ 10 Từ</h2>
+                <p class="panel-desc">Phương pháp ghi nhớ chủ động qua 2 bước rõ ràng:</p>
+              </div>
+
+              <div class="quiz-steps-guide">
+                <div class="quiz-guide-item">
+                  <span class="guide-step-num">01</span>
+                  <div class="guide-step-text">
+                    <strong>Ghi nhớ 10 từ ngẫu nhiên</strong>
+                    <span>Hệ thống chọn ra 10 cặp từ Việt — Jrai kèm phát âm để bạn đọc và ghi nhớ.</span>
+                  </div>
+                </div>
+                <div class="quiz-guide-item">
+                  <span class="guide-step-num">02</span>
+                  <div class="guide-step-text">
+                    <strong>Kiểm tra điền từ còn thiếu</strong>
+                    <span>Bấm "Kiểm tra", mỗi từ sẽ ẩn ngẫu nhiên nghĩa Tiếng Việt hoặc Tiếng Jrai để bạn điền lại.</span>
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-start-quiz" class="btn-primary-full">
+                Bắt đầu ghi nhớ 10 từ
+              </button>
+            </div>
+
+            <!-- QUIZ PHASE 1: GHI NHỚ 10 TỪ -->
+            <div id="quiz-study-screen" class="quiz-screen">
+              <div class="quiz-phase-header">
+                <div class="quiz-phase-info">
+                  <span class="quiz-phase-kicker">Bước 1 / 2 · Ghi nhớ</span>
+                  <h3 class="quiz-phase-title">10 từ vựng ngẫu nhiên</h3>
+                </div>
+                <button type="button" id="btn-shuffle-study" class="btn-secondary-sm" title="Đổi 10 từ khác">
+                  Đổi bộ từ khác
+                </button>
+              </div>
+
+              <div id="quiz-study-list" class="quiz-study-list">
+                <!-- 10 cards populated by app.js -->
+              </div>
+
+              <div class="quiz-phase-footer">
+                <button type="button" id="btn-start-recall-test" class="btn-primary-full">
+                  Kiểm tra ngay
+                </button>
+              </div>
+            </div>
+
+            <!-- QUIZ PHASE 2: ĐIỀN TỪ CÒN THIẾU -->
+            <div id="quiz-test-screen" class="quiz-screen">
+              <div class="quiz-phase-header">
+                <div class="quiz-phase-info">
+                  <span class="quiz-phase-kicker">Bước 2 / 2 · Kiểm tra</span>
+                  <h3 class="quiz-phase-title">Điền lại từ còn thiếu</h3>
+                </div>
+                <span id="quiz-filled-counter" class="quiz-filled-badge">0 / 10 đã điền</span>
+              </div>
+
+              <p class="quiz-test-hint">Nhập đúng dấu và chính tả (không phân biệt chữ hoa/thường).</p>
+
+              <div id="quiz-test-list" class="quiz-test-list">
+                <!-- 10 fill-in-the-blank cards populated by app.js -->
+              </div>
+
+              <div class="quiz-phase-footer">
+                <button type="button" id="btn-submit-recall-test" class="btn-primary-full">
+                  Nộp bài &amp; Chấm điểm
+                </button>
+              </div>
+            </div>
+
+            <!-- QUIZ RESULT SCREEN -->
+            <div id="quiz-result-screen" class="quiz-screen">
+              <div class="result-summary-box">
+                <span class="result-pretitle">Kết quả kiểm tra</span>
+                <div class="score-numeral">
+                  <span id="quiz-final-score" class="score-value">0 / 10</span>
+                </div>
+                <h3 id="quiz-final-rating" class="score-verdict">Hoàn thành</h3>
+                <p id="quiz-final-message" class="score-desc">Đã kiểm tra xong 10 từ ngẫu nhiên.</p>
+              </div>
+
+              <div id="quiz-result-breakdown" class="quiz-result-breakdown">
+                <!-- Detailed 10-word review populated by app.js -->
+              </div>
+
+              <div class="quiz-result-actions">
+                <button type="button" id="btn-quiz-retry-same" class="btn-secondary-full">
+                  Làm lại bộ 10 từ này
+                </button>
+                <button type="button" id="btn-quiz-restart" class="btn-primary-full">
+                  Luyện bộ 10 từ mới
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TAB: TÀI KHOẢN, ADMIN & ĐÓNG GÓP TỪ -->
+      <section id="tab-account" class="tab-panel">
+        <div class="account-container">
+          <!-- GUEST SUBNAV (CHƯA ĐĂNG NHẬP) -->
+          <div id="guest-subnav" class="learn-subnav account-subnav" role="tablist" aria-label="Tài khoản khách">
+            <button type="button" class="learn-sub-tab active" data-guest-sub="auth">Đăng nhập / Đăng ký</button>
+            <button type="button" class="learn-sub-tab" data-guest-sub="about">Dự án &amp; Logo</button>
+          </div>
+
+          <!-- SECTION 5A: KHI CHƯA ĐĂNG NHẬP -->
+          <div id="account-guest-view" class="account-card account-guest-card">
+            <div class="auth-google-box">
+              <div class="auth-google-head">
+                <h2 class="panel-title">Đăng Nhập / Đăng Ký JraiFast</h2>
+                <p class="panel-desc">Đăng nhập hoặc tạo tài khoản để lưu điểm Bảng Vàng, tùy biến hồ sơ và tham gia cộng đồng.</p>
+              </div>
+
+              <!-- PROMINENT SETTINGS QUICK ACCESS FOR NEW USERS -->
+              <button type="button" id="btn-open-settings-guest" class="settings-featured-cta js-open-settings">
+                <span class="settings-cta-left">
+                  <span class="settings-cta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                  </span>
+                  <span class="settings-cta-text">
+                    <span class="settings-cta-title">Cài đặt giao diện &amp; ứng dụng</span>
+                    <span class="settings-cta-sub">Đổi màu web, cỡ chữ, tuyết rơi, phát âm &amp; lịch sử</span>
+                  </span>
+                </span>
+                <svg class="settings-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+
+              <!-- AUTH MODE: USERNAME + PASSWORD -->
+              <div id="auth-panel-username" class="auth-panel-box">
+                <div class="auth-submode-row">
+                  <button type="button" id="btn-user-mode-login" class="auth-submode-btn active">Đăng nhập</button>
+                  <button type="button" id="btn-user-mode-register" class="auth-submode-btn">Đăng ký mới</button>
+                </div>
+
+                <div id="username-auth-notice" class="auth-notice-box hidden"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="form-username-login" class="standard-form">
+                  <div class="field-item">
+                    <label for="login-username" class="field-label">Tên đăng nhập</label>
+                    <input type="text" id="login-username" class="field-input" placeholder="Ví dụ: tunglam99" minlength="3" maxlength="32" autocomplete="username" required />
+                  </div>
+                  <div class="field-item">
+                    <label for="login-password" class="field-label">Mật khẩu</label>
+                    <input type="password" id="login-password" class="field-input" placeholder="Nhập mật khẩu..." minlength="6" autocomplete="current-password" required />
+                  </div>
+                  <button type="submit" id="btn-submit-username-login" class="btn-primary-full">Đăng nhập ngay</button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="form-username-register" class="standard-form hidden">
+                  <div class="field-item">
+                    <label for="reg-username" class="field-label">Tên đăng nhập (4–20 ký tự, viết liền không dấu)</label>
+                    <input type="text" id="reg-username" class="field-input" placeholder="Ví dụ: tunglam_99" minlength="4" maxlength="20" autocomplete="username" required />
+                  </div>
+                  <div class="field-item">
+                    <label for="reg-displayname" class="field-label">Tên hiển thị trên Bảng Vàng (2–24 ký tự)</label>
+                    <input type="text" id="reg-displayname" class="field-input" placeholder="Ví dụ: Y Thiên Kpă" minlength="2" maxlength="24" required />
+                  </div>
+                  <div class="field-item">
+                    <label for="reg-password" class="field-label">Mật khẩu (trên 8 ký tự)</label>
+                    <input type="password" id="reg-password" class="field-input" placeholder="Trên 8 ký tự, gồm hoa, thường, số..." minlength="9" maxlength="64" autocomplete="new-password" required />
+                    <div id="reg-password-rules" class="pw-rules-list" aria-live="polite">
+                      <span class="pw-rule-item" data-pw-rule="minLength">Trên 8 ký tự (tối thiểu 9 ký tự)</span>
+                      <span class="pw-rule-item" data-pw-rule="hasUpper">Ít nhất 1 chữ hoa (A-Z)</span>
+                      <span class="pw-rule-item" data-pw-rule="hasLower">Ít nhất 1 chữ thường (a-z)</span>
+                      <span class="pw-rule-item" data-pw-rule="hasNumber">Ít nhất 1 chữ số (0-9)</span>
+                      <span class="pw-rule-item" data-pw-rule="asciiOnly">Chỉ gồm ký tự chuẩn bàn phím (không khoảng trắng/dấu)</span>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label for="reg-confirm-password" class="field-label">Nhập lại mật khẩu</label>
+                    <input type="password" id="reg-confirm-password" class="field-input" placeholder="Xác nhận mật khẩu..." minlength="9" maxlength="64" autocomplete="new-password" required />
+                  </div>
+                  <button type="submit" id="btn-submit-username-register" class="btn-primary-full">Tạo tài khoản mới</button>
+                </form>
+              </div>
+
+              <div class="auth-or-divider" aria-hidden="true"><span>hoặc</span></div>
+
+              <button type="button" id="btn-google-signin" class="btn-google-alt btn-google-signin">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="#EA4335" d="M12 5.04c1.66 0 3.15.57 4.32 1.69l3.24-3.24C17.6 1.66 15.05.6 12 .6 7.46.6 3.54 3.2 1.63 7l3.77 2.93C6.3 7.12 8.92 5.04 12 5.04z"/>
+                  <path fill="#4285F4" d="M23.49 12.27c0-.85-.08-1.67-.22-2.47H12v4.68h6.44a5.51 5.51 0 0 1-2.39 3.61l3.7 2.87c2.16-1.99 3.74-4.93 3.74-8.69z"/>
+                  <path fill="#FBBC05" d="M5.4 14.07A7.2 7.2 0 0 1 5.02 12c0-.72.13-1.42.38-2.07L1.63 7A11.38 11.38 0 0 0 .4 12c0 1.84.44 3.58 1.23 5l3.77-2.93z"/>
+                  <path fill="#34A853" d="M12 23.4c3.24 0 5.96-1.07 7.95-2.9l-3.7-2.87c-1.07.72-2.45 1.15-4.25 1.15-3.08 0-5.7-2.08-6.6-4.88L1.63 17c1.91 3.8 5.83 6.4 10.37 6.4z"/>
+                </svg>
+                <span>Đăng nhập / Đăng ký bằng Google</span>
+              </button>
+
+              <button type="button" id="btn-export-local-legacy" class="btn-secondary-full hidden">
+                Xuất dữ liệu cũ trên trình duyệt (.JSON)
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 5B: KHI ĐÃ ĐĂNG NHẬP -->
+          <div id="account-logged-view" class="account-card hidden">
+            <!-- USER PROFILE HEADER -->
+            <div class="profile-header-card">
+              <div class="profile-main-row">
+                <div class="profile-avatar-big" id="profile-avatar-big">
+                  <svg class="fb-default-avatar-svg" viewBox="0 0 36 36" width="56" height="56">
+                    <circle cx="18" cy="18" r="18" fill="var(--fb-avatar-bg, #e4e6eb)"/>
+                    <circle cx="18" cy="13.5" r="6" fill="var(--fb-avatar-figure, #8a8d91)"/>
+                    <path d="M7.5 30.5c0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5" fill="var(--fb-avatar-figure, #8a8d91)"/>
+                  </svg>
+                </div>
+                <div class="profile-meta-info">
+                  <div class="profile-name-row">
+                    <h3 id="profile-display-name" class="profile-name">Tên người dùng</h3>
+                    <span id="profile-crown-badge" class="badge-symbol-only hidden" title="Quản trị viên">
+                      <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+                        <path d="M5 23L3.5 10.5L10.5 15L16 6L21.5 15L28.5 10.5L27 23H5Z" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+                        <rect x="6" y="24.5" width="20" height="2.8" rx="1.4" fill="#d97706"/>
+                        <circle cx="16" cy="17" r="1.8" fill="#dc2626"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="profile-badges-row" class="profile-badges-row"></div>
+                  <span id="profile-contact-info" class="profile-contact">email@example.com</span>
+                  <span id="profile-join-date" class="profile-joined">Tham gia: Hôm nay</span>
+                </div>
+              </div>
+
+              <!-- CONTRIBUTION STATS CARDS -->
+              <div class="profile-stats-grid">
+                <div class="stat-box">
+                  <span class="stat-number" id="stat-points-month">0</span>
+                  <span class="stat-title">Điểm tháng này</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-number" id="stat-points-all">0</span>
+                  <span class="stat-title">Điểm vĩnh viễn</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-number" id="stat-words-added">0</span>
+                  <span class="stat-title">Từ đã thêm</span>
+                </div>
+              </div>
+
+              <div class="profile-actions-row">
+                <button type="button" id="btn-open-profile-customize" class="btn-secondary-sm btn-customize-profile">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                  <span>Tùy chỉnh hồ sơ</span>
+                </button>
+                <button type="button" id="btn-open-settings-account" class="btn-secondary-sm btn-settings-featured js-open-settings">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Cài đặt</span>
+                </button>
+                <button id="btn-logout" class="btn-secondary-sm">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  <span>Đăng xuất</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ACCOUNT WORKSPACE SUB-NAVIGATION -->
+            <div id="account-subnav" class="learn-subnav account-subnav-3" role="tablist" aria-label="Chức năng tài khoản">
+              <button type="button" class="learn-sub-tab active" data-account-sub="profile">Hồ sơ &amp; Bảo mật</button>
+              <button type="button" class="learn-sub-tab" data-account-sub="contribute">Đóng góp từ</button>
+              <button type="button" class="learn-sub-tab" data-account-sub="about">Dự án &amp; Logo</button>
+            </div>
+
+            <!-- SUB-VIEW 1: HỒ SƠ & BẢO MẬT -->
+            <div id="account-sub-profile" class="account-subpanel">
+            <!-- CONTACT LINKING & GOOGLE CONNECT CARD -->
+            <div id="contact-link-card" class="contact-link-card">
+              <div class="contact-link-head">
+                <div>
+                  <h4 class="contact-link-title">Kết Nối Tài Khoản &amp; Bảo Mật</h4>
+                  <p class="contact-link-desc">Lưu riêng tư Email hoặc Số điện thoại liên hệ, hoặc liên kết thêm Google để đăng nhập thuận tiện.</p>
+                </div>
+                <span id="contact-auth-badge" class="contact-auth-badge">Google</span>
+              </div>
+
+              <form id="form-link-contact" class="standard-form">
+                <div class="contact-fields-grid">
+                  <div class="field-item">
+                    <label for="input-link-email" class="field-label">Gmail / Email kết nối</label>
+                    <input type="email" id="input-link-email" class="field-input" placeholder="tenban@gmail.com" maxlength="200" />
+                  </div>
+                  <div class="field-item">
+                    <label for="input-link-phone" class="field-label">Số điện thoại Việt Nam</label>
+                    <input type="tel" id="input-link-phone" class="field-input" placeholder="0912345678" maxlength="12" />
+                  </div>
+                </div>
+                <p class="field-hint">Email được kiểm tra định dạng và máy chủ thư thực tế; SĐT phải bắt đầu bằng số 0 và đủ 10 số theo đầu số di động Việt Nam (032–039, 052, 055, 056, 058, 059, 070, 076–079, 081–089, 090–094, 096–099).</p>
+                <div class="contact-actions-row">
+                  <button type="submit" id="btn-save-contact-link" class="btn-primary">Lưu Email / SĐT</button>
+                  <button type="button" id="btn-link-google-account" class="btn-secondary-sm hidden">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
+                    </svg>
+                    <span>Liên kết thêm Google</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ADMIN CONTROL CENTER (ONLY VISIBLE TO ADMIN) -->
+            <div id="admin-tools-card" class="admin-tools-card hidden">
+              <div class="admin-panel-badge-row">
+                <span class="admin-crown-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="admin-box-title">Bảng Quản Trị Hệ Thống</h4>
+                  <p class="admin-box-desc">Quyền hạn quản lý cao nhất: Kiểm duyệt bài viết, ghim bài và quản lý tài khoản.</p>
+                </div>
+              </div>
+
+              <div class="admin-actions-grid">
+                <a href="/admin.html" class="admin-feature-btn" style="text-decoration: none;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                  </svg>
+                  <div class="btn-text-col">
+                    <span class="btn-main-txt">Mở Cổng Quản Trị (/admin.html)</span>
+                    <span class="btn-sub-txt">Chuyển dữ liệu, sửa BXH, danh hiệu &amp; kiểm duyệt</span>
+                  </div>
+                </a>
+
+                <button id="btn-open-user-manager" class="admin-feature-btn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <div class="btn-text-col">
+                    <span class="btn-main-txt">Quản lý nhanh thành viên</span>
+                    <span class="btn-sub-txt">Chỉnh điểm, danh hiệu &amp; phân quyền</span>
+                  </div>
+                </button>
+
+                <button id="btn-export-backup-json" class="admin-feature-btn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <div class="btn-text-col">
+                    <span class="btn-main-txt">Sao lưu dữ liệu Cloud (Xuất JSON)</span>
+                    <span class="btn-sub-txt">Tải toàn bộ dữ liệu từ Firebase về máy</span>
+                  </div>
+                </button>
+
+                <label class="admin-feature-btn" for="input-import-backup-file">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <div class="btn-text-col">
+                    <span class="btn-main-txt">Nạp file JSON lên Firebase</span>
+                    <span class="btn-sub-txt">Đồng bộ dữ liệu từ bản sao lưu JSON cũ</span>
+                  </div>
+                  <input type="file" id="input-import-backup-file" accept=".json" class="hidden" />
+                </label>
+              </div>
+            </div>
+            </div>
+            <!-- END SUB-VIEW 1: HỒ SƠ & BẢO MẬT -->
+
+            <!-- SUB-VIEW 2: ĐÓNG GÓP TỪ MỚI -->
+            <div id="account-sub-contribute" class="account-subpanel hidden">
+            <!-- ADD WORD SECTION (CONTRIBUTE TO EARN +1 POINT) -->
+            <div class="contribute-word-card">
+              <div class="panel-header">
+                <div class="badge-title-row">
+                  <h3 class="panel-title">Đóng Góp Từ Mới (Chờ Duyệt +1đ)</h3>
+                  <span class="reward-tag">+1 điểm / từ duyệt</span>
+                </div>
+                <p class="panel-desc">Từ mới sẽ được quản trị viên kiểm duyệt trước khi vào từ điển và cộng điểm. Hệ thống tự động từ chối liên kết (link) và nội dung spam.</p>
+              </div>
+
+              <form id="form-add-word" class="standard-form">
+                <div class="field-item">
+                  <label for="input-new-vi" class="field-label">Tiếng Việt <span class="required">*</span></label>
+                  <input type="text" id="input-new-vi" class="field-input" placeholder="Ví dụ: hoa hồng, con voi..." required />
+                </div>
+
+                <div class="field-item">
+                  <div class="field-label-with-kb">
+                    <label for="input-new-jrai" class="field-label">Tiếng Jrai <span class="required">*</span></label>
+                    <button type="button" class="jrai-kb-trigger-btn" data-open-jrai-kb="input-new-jrai">Bàn phím Jrai</button>
+                  </div>
+                  <input type="text" id="input-new-jrai" class="field-input" placeholder="Ví dụ: bơnga, rơmôk..." required />
+                </div>
+
+                <div class="field-item">
+                  <label for="select-new-type" class="field-label">Loại từ</label>
+                  <select id="select-new-type" class="field-input">
+                    <option value="Danh từ">Danh từ</option>
+                    <option value="Động từ">Động từ</option>
+                    <option value="Tính từ">Tính từ</option>
+                    <option value="Số từ">Số từ</option>
+                    <option value="Thán từ">Thán từ</option>
+                    <option value="Đại từ">Đại từ</option>
+                    <option value="Cụm từ">Cụm từ</option>
+                  </select>
+                </div>
+
+                <div class="field-item">
+                  <label for="input-new-ex-vi" class="field-label">Ví dụ Tiếng Việt</label>
+                  <input type="text" id="input-new-ex-vi" class="field-input" placeholder="Câu ví dụ thực tế..." />
+                </div>
+
+                <div class="field-item">
+                  <div class="field-label-with-kb">
+                    <label for="input-new-ex-jrai" class="field-label">Ví dụ Tiếng Jrai</label>
+                    <button type="button" class="jrai-kb-trigger-btn" data-open-jrai-kb="input-new-ex-jrai">Bàn phím Jrai</button>
+                  </div>
+                  <input type="text" id="input-new-ex-jrai" class="field-input" placeholder="Câu ví dụ tương ứng bằng tiếng Jrai..." />
+                </div>
+
+                <div class="field-item">
+                  <label for="input-new-audio-jrai" class="field-label">Đường dẫn file MP3 (Tùy chọn)</label>
+                  <input type="url" id="input-new-audio-jrai" class="field-input" placeholder="https://... (để trống nếu dùng giọng chuẩn)" />
+                </div>
+
+                <button type="submit" class="btn-primary-full">
+                  Gửi từ mới chờ duyệt (+1 điểm khi duyệt)
+                </button>
+              </form>
+
+              <!-- LIST OF USER ADDED WORDS -->
+              <div class="custom-words-section">
+                <div class="section-title-row">
+                  <h4 class="section-heading">Từ bạn đã đóng góp (<span id="user-words-count">0</span>)</h4>
+                  <button id="btn-clear-user-words" class="text-danger-btn" title="Xóa từ đóng góp cục bộ">Xóa lịch sử</button>
+                </div>
+                <div id="user-words-list" class="custom-words-list">
+                  <p class="empty-list-notice">Chưa có từ nào được thêm.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+            <!-- END SUB-VIEW 2: ĐÓNG GÓP TỪ MỚI -->
+          </div>
+          <!-- END SECTION 5B: KHI ĐÃ ĐĂNG NHẬP -->
+
+          <!-- 5C. DỰ ÁN & LOGO (CHIA SẺ CHO CẢ KHÁCH VÀ THÀNH VIÊN) -->
+          <div id="account-about-panel" class="account-about-panel hidden">
+          <div class="project-info-card">
+            <div class="info-card-header">
+              <h3 class="info-card-title">Về dự án JraiFast</h3>
+              <span class="info-author-badge">Phát triển bởi TungLam</span>
+            </div>
+            <p class="info-card-text">
+              Dự án JraiFast phát triển bởi TungLam, hướng đến việc số hóa, tra cứu siêu tốc, bảo tồn và phổ biến ngôn ngữ đồng bào Jrai tại Tây Nguyên. Toàn bộ từ vựng được đối chiếu chuẩn ngữ nghĩa, phục vụ học tập, nghiên cứu và giao tiếp cộng đồng.
+            </p>
+            
+            <!-- CONTACT CHANNELS -->
+            <div class="contact-links-list">
+              <!-- ZALO -->
+              <a href="https://zalo.me/0337689310" target="_blank" rel="noopener noreferrer" class="contact-row channel-zalo">
+                <div class="channel-main">
+                  <div class="channel-icon-box icon-zalo" title="Zalo">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                      <path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9453 0 1.0746.8697 1.9453 1.945 1.9453z"/>
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <span class="channel-name">Zalo Quản trị viên</span>
+                    <span class="channel-handle">0337689310</span>
+                  </div>
+                </div>
+                <span class="link-label-badge">Nhắn Zalo</span>
+              </a>
+
+              <!-- TIKTOK -->
+              <a href="https://www.tiktok.com/@jraifast" target="_blank" rel="noopener noreferrer" class="contact-row channel-tiktok">
+                <div class="channel-main">
+                  <div class="channel-icon-box icon-tiktok" title="TikTok">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.49 6.33 6.33 0 0 0 1.86-4.49V8.58a8.28 8.28 0 0 0 4.91 1.6V6.73a4.78 4.78 0 0 1-1-.04z"/>
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <span class="channel-name">Kênh TikTok JraiFast</span>
+                    <span class="channel-handle">@jraifast · Video học từ vựng</span>
+                  </div>
+                </div>
+                <span class="link-label-badge">Xem TikTok</span>
+              </a>
+
+              <!-- DISCORD -->
+              <a href="https://discord.gg/jraifast" target="_blank" rel="noopener noreferrer" class="contact-row channel-discord">
+                <div class="channel-main">
+                  <div class="channel-icon-box icon-discord" title="Discord">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <span class="channel-name">Cộng đồng Discord JraiFast</span>
+                    <span class="channel-handle">discord.gg/jraifast · Giao lưu &amp; hỗ trợ</span>
+                  </div>
+                </div>
+                <span class="link-label-badge">Vào Discord</span>
+              </a>
+
+              <!-- EMAIL -->
+              <a href="mailto:dtlamm630@gmail.com" class="contact-row channel-email">
+                <div class="channel-main">
+                  <div class="channel-icon-box icon-email" title="Email">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <span class="channel-name">Hòm thư đóng góp</span>
+                    <span class="channel-handle">dtlamm630@gmail.com</span>
+                  </div>
+                </div>
+                <span class="link-label-badge">Gửi Mail</span>
+              </a>
+            </div>
+
+            <!-- BRAND LOGO SHOWCASE (SINGLE OFFICIAL J-LIGHTNING LOGO) -->
+            <div class="brand-logo-showcase">
+              <div class="brand-logo-showcase-head">
+                <span class="brand-logo-showcase-title">Logo chính thức JraiFast</span>
+                <span id="brand-logo-active-label" class="brand-logo-active-badge">Chữ J Sấm Sét</span>
+              </div>
+              <div class="brand-logo-single-card">
+                <span class="brand-logo-preview-box" data-logo-preview="j-lightning"></span>
+                <div class="brand-logo-single-meta">
+                  <span class="brand-logo-option-name">Chữ J Sấm Sét</span>
+                  <span class="brand-logo-option-sub">Biểu tượng chữ J kết hợp đuôi tia sét đại diện cho tốc độ tra cứu JraiFast</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-meta-row">
+              <span>Phiên bản: 4.6.0</span>
+              <span class="dot-sep">·</span>
+              <span>Tác giả: TungLam</span>
+              <span class="dot-sep">·</span>
+              <span>2026</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (2 SELECTABLE STYLES: NOTCH & FLOATING GLASS LIGHT) -->
+    <nav id="bottom-nav" class="bottom-nav" data-nav-style="notch" aria-label="Điều hướng chính">
+      <svg id="nav-notch-svg" class="nav-notch-svg" aria-hidden="true">
+        <path id="nav-notch-path" class="nav-notch-path" d=""></path>
+      </svg>
+      <span id="nav-notch-circle" class="nav-notch-circle" aria-hidden="true"></span>
+      <span id="nav-glass-orb" class="nav-glass-orb" aria-hidden="true"></span>
+      <span class="nav-active-slider" aria-hidden="true"></span>
+      <button class="nav-item active" data-tab="tab-translate" aria-label="Tra từ">
+        <span class="nav-pill-inner">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" pathLength="100"/><line x1="20.5" y1="20.5" x2="16.3" y2="16.3" pathLength="100"/>
+          </svg>
+          <span class="nav-label">Tra từ</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-community" aria-label="Cộng đồng">
+        <span class="nav-pill-inner">
+          <svg class="nav-svg nav-svg-fillable" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" pathLength="100"/>
+          </svg>
+          <span class="nav-label">Cộng đồng</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-leaderboard" aria-label="Bảng vàng">
+        <span class="nav-pill-inner">
+          <svg class="nav-svg nav-svg-fillable" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" pathLength="100"/>
+          </svg>
+          <span class="nav-label">Bảng vàng</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-learn" aria-label="Khám phá">
+        <span class="nav-pill-inner">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" pathLength="100"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" pathLength="100"/>
+          </svg>
+          <span class="nav-label">Khám phá</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-account" aria-label="Tài khoản">
+        <span class="nav-pill-inner">
+          <span class="nav-icon-wrap">
+            <svg class="nav-svg nav-svg-fillable" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" pathLength="100"/><circle cx="12" cy="7" r="4" pathLength="100"/>
+            </svg>
+            <span id="nav-admin-pending-dot" class="nav-notif-dot hidden" aria-hidden="true"></span>
+          </span>
+          <span class="nav-label">Tài khoản</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- THREADS FULL-PAGE POST & COMMENTS VIEW -->
+  <div id="thread-detail-page" class="thread-detail-page hidden" role="dialog" aria-modal="true" aria-label="Chi tiết bài viết">
+    <div class="thread-detail-shell">
+      <header class="thread-detail-topbar">
+        <button type="button" id="btn-close-thread-detail" class="thread-detail-back-btn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="thread-detail-title-group">
+          <h3 class="thread-detail-heading">Bài viết</h3>
+          <span id="detail-thread-reply-badge" class="thread-detail-subcount">0 bình luận</span>
+        </div>
+        <span id="detail-thread-tag" class="thread-tag-badge">#hỏi-đáp</span>
+      </header>
+
+      <div class="thread-detail-scroll">
+        <!-- FULL PARENT POST -->
+        <div id="thread-detail-parent" class="thread-detail-parent"></div>
+
+        <!-- SORT & REPLIES HEADER -->
+        <div class="thread-detail-replies-bar">
+          <span class="detail-replies-label">Bình luận (<span id="detail-replies-count">0</span>)</span>
+          <div class="detail-sort-pills">
+            <button type="button" id="btn-sort-replies-top" class="detail-sort-btn active" data-sort="top">Hàng đầu</button>
+            <button type="button" id="btn-sort-replies-newest" class="detail-sort-btn" data-sort="newest">Mới nhất</button>
+          </div>
+        </div>
+
+        <!-- THREADED REPLIES -->
+        <div id="thread-detail-replies-list" class="thread-detail-replies-list"></div>
+      </div>
+
+      <!-- STICKY BOTTOM REPLY BAR WITH MEDIA & STICKERS -->
+      <div class="thread-detail-reply-footer">
+        <div id="reply-media-preview" class="reply-media-preview-bar hidden"></div>
+        <form id="form-submit-reply" class="thread-detail-reply-bar">
+          <input type="file" id="reply-image-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+          <input type="file" id="reply-video-input" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+          <div id="detail-reply-avatar" class="detail-reply-avatar"></div>
+          <div class="reply-tools-row">
+            <button type="button" id="btn-attach-reply-image" class="reply-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </button>
+            <button type="button" id="btn-attach-reply-video" class="reply-tool-btn" title="Đính kèm video dưới 10 giây" aria-label="Đính kèm video dưới 10 giây">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </button>
+            <button type="button" id="btn-attach-reply-sticker" class="reply-tool-btn" title="Chọn nhãn dán" aria-label="Chọn nhãn dán">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </button>
+            <button type="button" class="reply-tool-btn" data-open-jrai-kb="reply-input-text" title="Mở bàn phím tiếng Jrai" aria-label="Mở bàn phím tiếng Jrai">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/>
+                <line x1="8" y1="15" x2="16" y2="15"/>
+              </svg>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="reply-input-text"
+            class="reply-input"
+            placeholder="Trả lời bài viết..."
+            maxlength="400"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-reply-send" aria-label="Gửi bình luận">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP-LEFT DIRECTORY & SAVED COLLECTIONS PANEL -->
+  <div id="feed-drawer-modal" class="feed-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mục lục">
+    <div class="feed-drawer-card">
+      <div class="feed-drawer-header">
+        <h3 class="feed-drawer-title">Mục lục</h3>
+        <button type="button" id="btn-close-feed-drawer" class="sheet-close-btn" aria-label="Đóng mục lục">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="feed-drawer-section-label">Bộ sưu tập đã lưu</div>
+      <div class="feed-drawer-quick-grid">
+        <button type="button" id="btn-drawer-liked" class="feed-drawer-quick-card">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fd-quick-label">Đã thích</span>
+          <span id="drawer-liked-count" class="fd-quick-count">0</span>
+        </button>
+
+        <button type="button" id="btn-drawer-saved" class="feed-drawer-quick-card">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="fd-quick-label">Đã lưu</span>
+          <span id="drawer-saved-count" class="fd-quick-count">0</span>
+        </button>
+      </div>
+
+      <div class="feed-drawer-menu-group">
+        <button type="button" id="btn-drawer-saved-words" class="feed-drawer-menu-item">
+          <span class="fd-menu-label">Từ vựng đã lưu</span>
+          <span class="fd-menu-right">
+            <span id="drawer-words-count" class="fd-pill-count">0</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="feed-drawer-section-label">Kết nối &amp; Hoạt động</div>
+      <div class="feed-drawer-menu-group">
+        <button type="button" id="btn-drawer-friends" class="feed-drawer-menu-item">
+          <span class="fd-menu-label">Bạn bè</span>
+          <span class="fd-menu-right">
+            <span id="drawer-friends-count" class="fd-pill-count">0</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="btn-drawer-following-accounts" class="feed-drawer-menu-item">
+          <span class="fd-menu-label">Tài khoản đang theo dõi</span>
+          <span class="fd-menu-right">
+            <span id="drawer-following-count" class="fd-pill-count">0</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="btn-drawer-messages" class="feed-drawer-menu-item">
+          <span class="fd-menu-label">Tin nhắn</span>
+          <span class="fd-menu-right">
+            <span id="drawer-unread-count" class="fd-pill-count">0</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="btn-drawer-notifications" class="feed-drawer-menu-item">
+          <span class="fd-menu-label">Thông báo</span>
+          <span class="fd-menu-right">
+            <span id="drawer-notif-count" class="fd-pill-count">0</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIKES ACTIVITY MODAL -->
+  <div id="thread-likes-modal" class="modal-backdrop hidden">
+    <div class="bottom-sheet-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Hoạt động bài viết (<span id="thread-likes-modal-count">0</span>)</h3>
+        <button type="button" id="btn-close-likes-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="thread-likes-list" class="activity-accounts-list"></div>
+    </div>
+  </div>
+
+  <!-- SAVED WORDS MODAL -->
+  <div id="saved-words-modal" class="modal-backdrop hidden">
+    <div class="bottom-sheet-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Từ vựng đã lưu (<span id="saved-words-modal-count">0</span>)</h3>
+        <button type="button" id="btn-close-saved-words-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="saved-words-list" class="saved-words-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- FOLLOWING ACCOUNTS MODAL -->
+  <div id="following-accounts-modal" class="modal-backdrop hidden">
+    <div class="bottom-sheet-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Tài khoản đang theo dõi (<span id="following-accounts-modal-count">0</span>)</h3>
+        <button type="button" id="btn-close-following-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="following-accounts-list" class="activity-accounts-list"></div>
+    </div>
+  </div>
+
+  <!-- MUTUAL FRIENDS MODAL -->
+  <div id="friends-modal" class="modal-backdrop hidden">
+    <div class="bottom-sheet-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Bạn bè (<span id="friends-modal-count">0</span>)</h3>
+        <button type="button" id="btn-close-friends-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="friends-modal-list" class="activity-accounts-list"></div>
+    </div>
+  </div>
+
+  <!-- DIRECT MESSAGING FULL-SCREEN PAGE -->
+  <div id="messages-page" class="thread-detail-page messages-page hidden" role="dialog" aria-modal="true" aria-label="Tin nhắn">
+    <div class="thread-detail-shell messages-shell">
+      <!-- INBOX VIEW -->
+      <div id="messages-inbox-view" class="messages-subview">
+        <header class="thread-detail-topbar">
+          <button type="button" id="btn-close-messages-page" class="thread-detail-back-btn" aria-label="Quay lại">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <div class="thread-detail-title-group">
+            <h3 class="thread-detail-heading">Tin nhắn</h3>
+            <span id="messages-friends-summary" class="thread-detail-subcount">0 bạn bè</span>
+          </div>
+          <button type="button" id="btn-open-friends-from-inbox" class="btn-secondary-sm">Bạn bè</button>
+        </header>
+
+        <div class="messages-inbox-tabs" role="tablist" aria-label="Phân loại tin nhắn">
+          <button type="button" id="btn-inbox-tab-primary" class="messages-inbox-tab active" data-inbox-tab="primary">
+            <span>Tin nhắn</span>
+          </button>
+          <button type="button" id="btn-inbox-tab-requests" class="messages-inbox-tab" data-inbox-tab="requests">
+            <span>Tin nhắn chờ</span>
+            <span id="inbox-requests-badge" class="inbox-tab-badge hidden">0</span>
+          </button>
+        </div>
+
+        <div class="messages-inbox-scroll">
+          <div id="inbox-primary-pane" class="inbox-tab-pane">
+            <div class="messages-section-block">
+              <div class="messages-section-label">Bạn bè của bạn</div>
+              <div id="messages-friends-strip" class="messages-friends-strip"></div>
+            </div>
+
+            <div class="messages-section-block">
+              <div class="messages-section-label">Cuộc trò chuyện</div>
+              <div id="messages-conversations-list" class="messages-conversations-list"></div>
+            </div>
+          </div>
+
+          <div id="inbox-requests-pane" class="inbox-tab-pane hidden">
+            <div class="requests-info-banner">
+              Tin nhắn từ người chưa kết bạn (chưa theo dõi hai chiều) sẽ xuất hiện tại đây để bạn chọn Chấp nhận hoặc Từ chối.
+            </div>
+            <div id="messages-requests-list" class="messages-conversations-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE CHAT ROOM VIEW -->
+      <div id="messages-chat-view" class="messages-subview hidden">
+        <header class="thread-detail-topbar chat-room-topbar">
+          <button type="button" id="btn-chat-back-inbox" class="thread-detail-back-btn" aria-label="Danh sách tin nhắn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <div id="chat-peer-header" class="chat-peer-header">
+            <div id="chat-peer-avatar" class="chat-peer-avatar"></div>
+            <div class="chat-peer-meta">
+              <span id="chat-peer-name" class="chat-peer-name">Thành viên</span>
+              <span id="chat-peer-sub" class="chat-peer-sub">Bạn bè · Theo dõi lẫn nhau</span>
+            </div>
+          </div>
+        </header>
+
+        <div id="chat-request-banner" class="chat-request-banner hidden">
+          <div class="chat-request-banner-text">
+            <strong>Tin nhắn chờ từ người lạ</strong>
+            <span>Bạn có muốn tiếp nhận cuộc trò chuyện này không?</span>
+          </div>
+          <div class="chat-request-banner-actions">
+            <button type="button" id="btn-chat-decline-request" class="btn-secondary-sm">Từ chối</button>
+            <button type="button" id="btn-chat-accept-request" class="btn-primary-sm">Chấp nhận</button>
+          </div>
+        </div>
+
+        <div id="chat-messages-scroll" class="chat-messages-scroll">
+          <div id="chat-messages-list" class="chat-messages-list"></div>
+        </div>
+
+        <div class="thread-detail-reply-footer chat-composer-footer">
+          <div id="chat-sticker-preview" class="reply-media-preview-bar hidden"></div>
+          <div id="chat-recording-bar" class="chat-recording-bar hidden">
+            <span class="rec-live-dot" aria-hidden="true"></span>
+            <span class="rec-live-label">Đang ghi âm</span>
+            <span id="chat-recording-timer" class="rec-live-timer">00:00</span>
+            <div class="rec-live-actions">
+              <button type="button" id="btn-chat-cancel-record" class="btn-secondary-sm">Hủy</button>
+              <button type="button" id="btn-chat-finish-record" class="btn-primary-sm">Đính kèm</button>
+            </div>
+          </div>
+          <form id="form-send-chat-message" class="thread-detail-reply-bar chat-reply-bar">
+            <input type="file" id="chat-image-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+            <input type="file" id="chat-video-input" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+            <div class="reply-tools-row chat-tools-row">
+              <button type="button" id="btn-attach-chat-image" class="reply-tool-btn" title="Gửi hình ảnh" aria-label="Gửi hình ảnh">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-attach-chat-video" class="reply-tool-btn" title="Gửi video dưới 30 giây" aria-label="Gửi video">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-attach-chat-voice" class="reply-tool-btn" title="Ghi âm giọng nói" aria-label="Ghi âm giọng nói">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-attach-chat-sticker" class="reply-tool-btn" title="Chọn nhãn dán" aria-label="Chọn nhãn dán">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </button>
+              <button type="button" class="reply-tool-btn" data-open-jrai-kb="chat-message-input" title="Mở bàn phím tiếng Jrai" aria-label="Mở bàn phím tiếng Jrai">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/>
+                  <line x1="8" y1="15" x2="16" y2="15"/>
+                </svg>
+              </button>
+            </div>
+            <input
+              type="text"
+              id="chat-message-input"
+              class="reply-input"
+              placeholder="Nhắn tin..."
+              maxlength="1000"
+              autocomplete="off"
+            />
+            <button type="submit" id="btn-send-chat-message" class="btn-reply-send" aria-label="Gửi tin nhắn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div id="notifications-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Thông báo hoạt động">
+    <div class="bottom-sheet-card notifications-sheet-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Thông báo (<span id="notifications-modal-count">0</span>)</h3>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="btn-mark-all-notifs-read" class="btn-secondary-sm">Đọc tất cả</button>
+          <button type="button" id="btn-close-notifications-modal" class="sheet-close-btn" aria-label="Đóng thông báo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="notif-filter-row">
+        <button type="button" class="notif-filter-btn active" data-notif-filter="all">Tất cả</button>
+        <button type="button" class="notif-filter-btn" data-notif-filter="unread">Chưa đọc</button>
+      </div>
+      <div id="notifications-list" class="activity-accounts-list notifications-list"></div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SETTINGS & VERSION CHANGELOG MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Cài đặt JraiFast">
+    <div class="dialog-card settings-dialog-card">
+      <div class="sheet-header">
+        <div class="modal-title-wrap">
+          <h3 class="sheet-title">Cài Đặt &amp; Phiên Bản</h3>
+        </div>
+        <button type="button" id="btn-close-settings-modal" class="sheet-close-btn" aria-label="Đóng cài đặt">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-modal-body">
+        <!-- 1. DISPLAY & FONT SIZE -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Hiển thị &amp; Cỡ chữ</h4>
+            <span id="setting-font-size-value" class="settings-value-badge">14.4px</span>
+          </div>
+          <div id="settings-font-preview-box" class="settings-font-preview">
+            <strong>Kơdơ̆ / Xin chào</strong>
+            <span>Chữ hiển thị mẫu trên toàn bộ ứng dụng giúp dễ đọc trên mọi kích thước màn hình.</span>
+          </div>
+          <div class="settings-preset-grid" id="settings-font-presets">
+            <button type="button" class="settings-preset-btn" data-font-size="12.6">Nhỏ</button>
+            <button type="button" class="settings-preset-btn active" data-font-size="14.4">Mặc định</button>
+            <button type="button" class="settings-preset-btn" data-font-size="16">Lớn</button>
+            <button type="button" class="settings-preset-btn" data-font-size="17.5">Rất lớn</button>
+          </div>
+          <input type="range" id="input-setting-font-size" class="settings-range-input" min="12.5" max="18.5" step="0.5" value="14.4" aria-label="Điều chỉnh kích cỡ chữ" />
+
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Hiệu ứng tuyết rơi Giáng Sinh</span>
+              <span class="settings-toggle-sub">Bật hoặc tắt lớp tuyết nhẹ phía nền</span>
+            </span>
+            <input type="checkbox" id="toggle-setting-snowfall" class="settings-switch-input" checked />
+          </label>
+
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Giảm chuyển động</span>
+              <span class="settings-toggle-sub">Hạn chế hiệu ứng chuyển cảnh trên máy cấu hình nhẹ</span>
+            </span>
+            <input type="checkbox" id="toggle-setting-reduced-motion" class="settings-switch-input" />
+          </label>
+        </section>
+
+        <!-- 1A. BOTTOM NAVIGATION STYLE PICKER (2 VIDEO STYLES) -->
+        <section id="settings-nav-style-card" class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Kiểu thanh công cụ bên dưới</h4>
+            <span id="nav-style-active-badge" class="settings-value-badge">Dạng 1</span>
+          </div>
+          <div id="settings-nav-style-grid" class="nav-style-picker-grid">
+            <button type="button" class="nav-style-option active" data-nav-style-choice="notch">
+              <div class="nav-style-mini-preview is-notch" aria-hidden="true">
+                <div class="mini-notch-bar">
+                  <span class="mini-notch-bump"></span>
+                  <span class="mini-notch-dot is-1"></span>
+                  <span class="mini-notch-dot is-2 active"></span>
+                  <span class="mini-notch-dot is-3"></span>
+                  <span class="mini-notch-dot is-4"></span>
+                  <span class="mini-notch-dot is-5"></span>
+                </div>
+              </div>
+              <div class="nav-style-option-meta">
+                <strong>Dạng 1 · Khuyết nổi tròn</strong>
+                <span>Thanh đồng bộ màu giao diện nổi vòng tròn uốn theo mục chọn</span>
+              </div>
+            </button>
+
+            <button type="button" class="nav-style-option" data-nav-style-choice="glass">
+              <div class="nav-style-mini-preview is-glass" aria-hidden="true">
+                <div class="mini-glass-bar">
+                  <span class="mini-glass-orb"></span>
+                  <span class="mini-glass-dot"></span>
+                  <span class="mini-glass-dot"></span>
+                  <span class="mini-glass-dot active"></span>
+                  <span class="mini-glass-dot"></span>
+                  <span class="mini-glass-dot"></span>
+                </div>
+              </div>
+              <div class="nav-style-option-meta">
+                <strong>Dạng 2 · Lơ lửng trượt kính</strong>
+                <span>Giao diện thanh cũ kết hợp hiệu ứng chạm kéo ánh sáng mượt</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 1B. FULL-WEB INTERFACE COLOR CUSTOMIZER -->
+        <section id="settings-ui-theme-card" class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Màu sắc giao diện web</h4>
+            <span id="ui-theme-mode-badge" class="settings-value-badge">Mặc định</span>
+          </div>
+
+          <div id="ui-theme-live-preview" class="ui-theme-live-preview">
+            <div class="ui-preview-card-mini">
+              <span class="ui-preview-kicker">Xem trước giao diện</span>
+              <strong class="ui-preview-title">Kơdơ̆ · Xin chào JraiFast</strong>
+              <div class="ui-preview-actions-mini">
+                <span class="ui-preview-pill-btn">Nút chính</span>
+                <span class="ui-preview-chip-soft">Thẻ nổi bật</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="ui-theme-mode-grid" class="ui-theme-mode-grid">
+            <button type="button" class="ui-theme-mode-btn active" data-ui-mode="default">
+              <span class="ui-mode-swatch is-default"></span>
+              <span>Mặc định</span>
+            </button>
+            <button type="button" class="ui-theme-mode-btn" data-ui-mode="accent">
+              <span class="ui-mode-swatch is-accent"></span>
+              <span>Màu nhấn</span>
+            </button>
+            <button type="button" class="ui-theme-mode-btn" data-ui-mode="full">
+              <span class="ui-mode-swatch is-full"></span>
+              <span>Toàn giao diện</span>
+            </button>
+            <button type="button" class="ui-theme-mode-btn" data-ui-mode="gradient">
+              <span class="ui-mode-swatch is-gradient"></span>
+              <span>Chuyển màu</span>
+            </button>
+          </div>
+
+          <div id="ui-theme-hsv-section" class="cust-hsv-section hidden">
+            <div class="cust-hsv-header">
+              <div id="ui-theme-slot-tabs" class="cust-hsv-slot-tabs">
+                <button type="button" id="ui-slot-bg" class="cust-hsv-slot-btn" data-ui-slot="bg">
+                  <span class="cust-slot-dot"></span>
+                  <span>Màu nền</span>
+                </button>
+                <button type="button" id="ui-slot-grad-to" class="cust-hsv-slot-btn hidden" data-ui-slot="gradTo">
+                  <span class="cust-slot-dot"></span>
+                  <span>Nền 2</span>
+                </button>
+                <button type="button" id="ui-slot-accent" class="cust-hsv-slot-btn active" data-ui-slot="accent">
+                  <span class="cust-slot-dot"></span>
+                  <span>Màu nhấn</span>
+                </button>
+              </div>
+              <span id="ui-hsv-hex-badge" class="cust-hsv-hex-badge">#1E40AF</span>
+            </div>
+
+            <div class="cust-hsv-sv-wrap">
+              <canvas id="ui-hsv-sv-canvas" class="cust-hsv-sv-canvas" width="280" height="176"></canvas>
+              <span id="ui-hsv-sv-thumb" class="cust-hsv-sv-thumb" aria-hidden="true"></span>
+            </div>
+            <div class="cust-hsv-hue-wrap">
+              <canvas id="ui-hsv-hue-canvas" class="cust-hsv-hue-canvas" width="280" height="26"></canvas>
+              <span id="ui-hsv-hue-thumb" class="cust-hsv-hue-thumb" aria-hidden="true"></span>
+            </div>
+
+            <div id="ui-theme-presets" class="cust-grad-presets"></div>
+          </div>
+
+          <button type="button" id="btn-reset-ui-theme" class="btn-secondary-full hidden">
+            Khôi phục màu giao diện mặc định
+          </button>
+        </section>
+
+        <!-- 2. AUDIO & SPEECH -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Âm thanh &amp; Phát âm</h4>
+          </div>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Nhạc Noel cùng thông báo mở đầu</span>
+              <span class="settings-toggle-sub">Tự mở khi vào ứng dụng và làm theo tùy chọn âm thanh trên pop-up</span>
+            </span>
+            <input type="checkbox" id="toggle-setting-welcome-audio" class="settings-switch-input" checked />
+          </label>
+
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Tự phát âm sau khi dịch</span>
+              <span class="settings-toggle-sub">Tự đọc kết quả khi tra cứu hoặc dịch nhanh</span>
+            </span>
+            <input type="checkbox" id="toggle-setting-auto-speak" class="settings-switch-input" />
+          </label>
+
+          <div class="settings-sub-row">
+            <span class="settings-toggle-title">Tốc độ đọc mẫu câu</span>
+            <div class="settings-preset-grid compact" id="settings-tts-rates">
+              <button type="button" class="settings-preset-btn" data-tts-rate="0.78">Chậm</button>
+              <button type="button" class="settings-preset-btn active" data-tts-rate="0.95">Chuẩn</button>
+              <button type="button" class="settings-preset-btn" data-tts-rate="1.15">Nhanh</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-settings-stop-bgm" class="btn-secondary-full hidden">
+            Dừng nhạc nền Noel đang phát
+          </button>
+
+          <button type="button" id="btn-reopen-welcome-from-settings" class="btn-secondary-full">
+            Mở lại bảng chào mừng v4.6.0 &amp; nghe nhạc Noel
+          </button>
+        </section>
+
+        <!-- 3. NOTIFICATIONS & MESSAGING -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Thông báo &amp; Nhắn tin</h4>
+          </div>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Bài viết từ người đang theo dõi</span>
+              <span class="settings-toggle-sub">Nhận thông báo khi tài khoản bạn theo dõi đăng bài mới</span>
+            </span>
+            <input type="checkbox" id="toggle-notif-follow-post" class="settings-switch-input" checked />
+          </label>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Lượt thích &amp; bình luận bài viết</span>
+              <span class="settings-toggle-sub">Nhận thông báo khi có người tim hoặc bình luận bài của bạn</span>
+            </span>
+            <input type="checkbox" id="toggle-notif-engagement" class="settings-switch-input" checked />
+          </label>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Người theo dõi mới</span>
+              <span class="settings-toggle-sub">Báo khi có thành viên mới theo dõi bạn</span>
+            </span>
+            <input type="checkbox" id="toggle-notif-follow-user" class="settings-switch-input" checked />
+          </label>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Tin nhắn chờ từ người lạ</span>
+              <span class="settings-toggle-sub">Hiện mục Tin nhắn chờ đối với người chưa kết bạn</span>
+            </span>
+            <input type="checkbox" id="toggle-setting-stranger-requests" class="settings-switch-input" checked />
+          </label>
+        </section>
+
+        <!-- 4. VERSION CHANGELOG HISTORY & RESET -->
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <h4 class="settings-card-title">Lịch sử thay đổi từng phiên bản</h4>
+            <span class="settings-value-badge">v4.6.0</span>
+          </div>
+          <div id="settings-changelog-list" class="settings-changelog-list"></div>
+          <button type="button" id="btn-reset-app-settings" class="btn-secondary-full" style="margin-top:6px;">
+            Khôi phục cài đặt mặc định
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN MEDIA LIGHTBOX MODAL -->
+  <div id="media-lightbox-modal" class="media-lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" id="btn-close-media-lightbox" class="media-lightbox-close" aria-label="Đóng">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="media-lightbox-stage">
+      <img id="media-lightbox-img" class="media-lightbox-img" src="" alt="Ảnh bài viết" />
+    </div>
+  </div>
+
+  <!-- ADMIN USER MANAGER MODAL -->
+  <div id="admin-user-modal" class="modal-backdrop hidden">
+    <div class="dialog-card">
+      <div class="sheet-header">
+        <div class="modal-title-wrap">
+          <span class="crown-icon-sm">
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">
+              <path d="M5 23L3.5 10.5L10.5 15L16 6L21.5 15L28.5 10.5L27 23H5Z" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+              <rect x="6" y="24.5" width="20" height="2.8" rx="1.4" fill="#d97706"/>
+            </svg>
+          </span>
+          <h3 class="sheet-title">Quản Lý BXH &amp; Thành Viên</h3>
+        </div>
+        <button id="btn-close-user-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="user-manager-body">
+        <div class="manager-top-bar">
+          <p class="manager-hint">Chỉnh điểm tháng/vĩnh viễn, thêm danh hiệu, xóa từ đóng góp hoặc chọn nhiều thành viên để sửa hàng loạt.</p>
+          <button type="button" id="btn-admin-reset-month" class="btn-user-action-sm danger" title="Đặt lại điểm tháng của toàn bộ thành viên về 0">
+            Đặt lại điểm tháng
+          </button>
+        </div>
+        <div id="main-bulk-toolbar" class="main-bulk-toolbar">
+          <label class="main-bulk-select-all">
+            <input type="checkbox" id="main-bulk-select-all-cb" />
+            <span>Chọn tất cả</span>
+          </label>
+          <span id="main-bulk-selected-count" class="main-bulk-count">Đã chọn: 0</span>
+          <input type="text" id="main-bulk-badge-input" class="field-input main-bulk-input" maxlength="40" placeholder="Tên danh hiệu muốn tặng chung..." />
+          <select id="main-bulk-badge-color" class="field-input main-bulk-select">
+            <option value="gray">Xám</option>
+            <option value="silver">Bạc</option>
+            <option value="green">Xanh lá</option>
+            <option value="blue">Xanh dương</option>
+            <option value="purple">Tím</option>
+            <option value="rose">Đỏ</option>
+            <option value="gold">Vàng</option>
+          </select>
+          <button type="button" id="btn-main-bulk-apply" class="btn-user-action-sm promote" disabled>+ Tặng hàng loạt</button>
+        </div>
+        <div id="admin-user-list-container" class="admin-user-list">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER PROFILE MODAL (CLICK AVATAR ANYWHERE TO OPEN) -->
+  <div id="user-profile-modal" class="modal-backdrop hidden">
+    <div class="profile-dialog-card">
+      <div class="sheet-header">
+        <h3 class="sheet-title">Hồ Sơ Thành Viên</h3>
+        <button id="btn-close-profile-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="user-profile-modal-body">
+        <!-- USER HERO BANNER -->
+        <div class="up-hero-card">
+          <div class="up-hero-top">
+            <div class="up-avatar-big" id="modal-profile-avatar">
+              <!-- Rendered by app.js -->
+            </div>
+            <div class="up-hero-meta">
+              <div class="up-name-row">
+                <h4 class="up-name" id="modal-profile-name">Tên thành viên</h4>
+                <span id="up-friend-badge" class="up-friend-pill hidden">Bạn bè</span>
+              </div>
+              <div class="up-badges-wrap" id="modal-profile-badges">
+                <!-- Badges rendered by app.js: Admin, 1 năm, 2 năm, Top 1 BXH, Người đóng góp... -->
+              </div>
+              <span class="up-joined-time" id="modal-profile-joined">Gia nhập: --</span>
+            </div>
+          </div>
+
+          <!-- FOLLOW / FOLLOWING / CONTRIBUTIONS STATS ROW -->
+          <div class="up-stats-bar">
+            <div class="up-stat-cell">
+              <span class="up-stat-val" id="modal-profile-followers">0</span>
+              <span class="up-stat-lbl">Người theo dõi</span>
+            </div>
+            <div class="up-stat-sep"></div>
+            <div class="up-stat-cell">
+              <span class="up-stat-val" id="modal-profile-following">0</span>
+              <span class="up-stat-lbl">Đang theo dõi</span>
+            </div>
+            <div class="up-stat-sep"></div>
+            <div class="up-stat-cell">
+              <span class="up-stat-val" id="modal-profile-points">0</span>
+              <span class="up-stat-lbl">Điểm cống hiến</span>
+            </div>
+            <div class="up-stat-sep"></div>
+            <div class="up-stat-cell">
+              <span class="up-stat-val" id="modal-profile-words">0</span>
+              <span class="up-stat-lbl">Từ đã thêm</span>
+            </div>
+          </div>
+
+          <!-- FOLLOW / UNFOLLOW & MESSAGE ACTION BUTTONS -->
+          <div class="up-actions-row">
+            <button id="btn-toggle-follow-user" class="btn-up-follow">
+              <span>Theo dõi</span>
+            </button>
+            <button id="btn-message-user" type="button" class="btn-up-message hidden">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Nhắn tin</span>
+            </button>
+            <button id="btn-admin-edit-this-user" class="btn-up-admin-edit hidden" title="Admin: Chỉnh sửa điểm & huy hiệu">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+              </svg>
+              <span>Quản lý thành viên</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- POSTS BY THIS USER SECTION -->
+        <div class="up-posts-section">
+          <div class="up-section-header">
+            <h5 class="up-section-title">Bài viết đã đăng (<span id="modal-profile-posts-count">0</span>)</h5>
+          </div>
+          <div id="modal-profile-posts-list" class="up-posts-list">
+            <!-- Dynamic posts rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN USER & LEADERBOARD SCORE/BADGE EDIT MODAL -->
+  <div id="admin-user-edit-modal" class="modal-backdrop hidden">
+    <div class="dialog-card">
+      <div class="sheet-header">
+        <div class="modal-title-wrap">
+          <span class="crown-icon-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+          </span>
+          <h3 class="sheet-title">Chỉnh Sửa Điểm & Huy Hiệu</h3>
+        </div>
+        <button id="btn-close-edit-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-admin-edit-user" class="admin-edit-body">
+        <input type="hidden" id="admin-edit-user-id" />
+
+        <div class="user-edit-target-info">
+          <span class="user-edit-target-label">Đang chỉnh sửa:</span>
+          <span class="user-edit-target-name" id="admin-edit-target-name">--</span>
+        </div>
+
+        <!-- SCORE ADJUSTMENT (MONTHLY & ALL-TIME) -->
+        <div class="admin-score-grid">
+          <div class="field-item">
+            <label for="input-edit-points-month" class="field-label">Điểm tháng (<span id="admin-edit-month-label">--</span>)</label>
+            <div class="score-stepper-row">
+              <button type="button" class="btn-score-step" data-target="input-edit-points-month" data-delta="-5">-5</button>
+              <button type="button" class="btn-score-step" data-target="input-edit-points-month" data-delta="-1">-1</button>
+              <input type="number" id="input-edit-points-month" class="field-input score-num-input" min="0" required />
+              <button type="button" class="btn-score-step" data-target="input-edit-points-month" data-delta="1">+1</button>
+              <button type="button" class="btn-score-step" data-target="input-edit-points-month" data-delta="5">+5</button>
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label for="input-edit-points-all" class="field-label">Điểm vĩnh viễn</label>
+            <div class="score-stepper-row">
+              <button type="button" class="btn-score-step" data-target="input-edit-points-all" data-delta="-5">-5</button>
+              <button type="button" class="btn-score-step" data-target="input-edit-points-all" data-delta="-1">-1</button>
+              <input type="number" id="input-edit-points-all" class="field-input score-num-input" min="0" required />
+              <button type="button" class="btn-score-step" data-target="input-edit-points-all" data-delta="1">+1</button>
+              <button type="button" class="btn-score-step" data-target="input-edit-points-all" data-delta="5">+5</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES MANAGEMENT (CUSTOM DRAWN SVG EMBLEMS & UPLOAD IMAGE) -->
+        <div class="field-item">
+          <label class="field-label">Danh hiệu hiện có (chạm ✎ để đổi tên/ảnh, × để gỡ)</label>
+          <div id="admin-edit-badges-container" class="admin-badges-pill-container">
+            <!-- Custom SVG badges with edit & remove buttons -->
+          </div>
+
+          <div id="main-admin-cloud-badges-quick" class="quick-cloud-badges-row" style="margin-bottom: 8px;"></div>
+          
+          <div class="admin-badge-creator-box">
+            <span class="creator-sub-label" id="main-badge-editor-title">Chọn biểu tượng tự vẽ hoặc tải ảnh huy hiệu:</span>
+            <div id="admin-emblem-picker" class="admin-emblem-picker">
+              <!-- 14 custom SVG badge emblems rendered by app.js -->
+            </div>
+
+            <div class="admin-badge-options-row">
+              <select id="select-preset-badge" class="field-input">
+                <option value="">-- Chọn danh hiệu có sẵn --</option>
+              </select>
+
+              <select id="select-badge-color" class="field-input badge-color-select" aria-label="Màu danh hiệu">
+                <option value="gray" selected>Bậc 1: Xám (Mặc định · Dễ lấy)</option>
+                <option value="silver">Bậc 2: Bạc (Đóng góp khởi đầu)</option>
+                <option value="green">Bậc 3: Xanh lá</option>
+                <option value="blue">Bậc 4: Xanh dương</option>
+                <option value="purple">Bậc 5: Tím</option>
+                <option value="rose">Bậc 6: Đỏ</option>
+                <option value="gold">Bậc 7: Vàng kim</option>
+                <option value="gradient">Bậc 8: Chuyển màu (2 màu tự chọn)</option>
+              </select>
+            </div>
+
+            <div id="main-badge-grad-row" class="badge-grad-row hidden">
+              <label class="badge-grad-field">
+                <span>Màu 1</span>
+                <input type="color" id="main-badge-grad-from" class="grad-color-input" value="#f472b6" />
+              </label>
+              <label class="badge-grad-field">
+                <span>Màu 2</span>
+                <input type="color" id="main-badge-grad-to" class="grad-color-input" value="#60a5fa" />
+              </label>
+            </div>
+
+            <div class="badge-upload-row">
+              <label for="main-edit-badge-image-file" class="btn-secondary-sm" style="cursor: pointer;">
+                <span>Tải ảnh huy hiệu</span>
+                <input type="file" id="main-edit-badge-image-file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              </label>
+              <span id="main-edit-badge-img-preview" class="badge-preview-mini hidden"></span>
+              <button type="button" id="btn-clear-main-badge-img" class="btn-user-action-sm danger hidden">Gỡ ảnh</button>
+            </div>
+
+            <div class="admin-custom-badge-input-row">
+              <input type="text" id="input-custom-badge" class="field-input" placeholder="Hoặc nhập / đổi tên danh hiệu..." maxlength="40" />
+              <button type="button" id="btn-cancel-main-badge-edit" class="btn-secondary-sm hidden">Hủy</button>
+              <button type="button" id="btn-add-badge-to-user" class="btn-primary">
+                + Thêm danh hiệu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTRIBUTED WORDS BY THIS USER (CAN DELETE WORD) -->
+        <div class="field-item">
+          <label class="field-label">Từ vựng thành viên này đã đóng góp (<span id="admin-user-words-count">0</span>)</label>
+          <div id="admin-user-contributed-words" class="admin-contributed-words-list">
+            <!-- Words list with delete button for admin -->
+          </div>
+        </div>
+
+        <!-- ROLE SWITCH -->
+        <div class="field-item">
+          <label for="select-edit-role" class="field-label">Phân quyền tài khoản</label>
+          <select id="select-edit-role" class="field-input">
+            <option value="user">Thành viên thông thường</option>
+            <option value="admin">Quản trị viên (Admin)</option>
+          </select>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" id="btn-cancel-user-edit" class="btn-secondary-sm">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE CUSTOMIZATION MODAL (AVATAR, DISPLAY NAME, FONT, COLOR) -->
+  <div id="profile-customize-modal" class="modal-backdrop hidden">
+    <div class="dialog-card">
+      <div class="sheet-header">
+        <div class="modal-title-wrap">
+          <h3 class="sheet-title">Tùy Chỉnh Hồ Sơ Cá Nhân</h3>
+        </div>
+        <button type="button" id="btn-close-cust-modal" class="sheet-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-profile-customize" class="admin-edit-body">
+        <!-- LIVE PREVIEW -->
+        <div class="profile-customize-preview">
+          <div id="cust-preview-avatar" class="profile-avatar-big"></div>
+          <div class="cust-preview-meta">
+            <span class="cust-preview-label">Xem trước hiển thị</span>
+            <span id="cust-preview-name" class="cust-preview-name">Tên người dùng</span>
+          </div>
+        </div>
+
+        <!-- AVATAR UPLOAD -->
+        <div class="field-item">
+          <label class="field-label">Ảnh đại diện</label>
+          <div class="badge-upload-row">
+            <label for="input-cust-avatar-file" class="btn-secondary-sm" style="cursor: pointer;">
+              <span>Tải ảnh từ thiết bị</span>
+              <input type="file" id="input-cust-avatar-file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            </label>
+            <button type="button" id="btn-cust-reset-avatar" class="btn-secondary-sm">Dùng ảnh mặc định</button>
+          </div>
+        </div>
+
+        <!-- DISPLAY NAME -->
+        <div class="field-item">
+          <label for="input-cust-display-name" class="field-label">Tên hiển thị (2–24 ký tự)</label>
+          <input type="text" id="input-cust-display-name" class="field-input" minlength="2" maxlength="24" placeholder="Nhập tên hiển thị của bạn..." required />
+        </div>
+
+        <!-- 3-BADGE UNLOCK NOTICE -->
+        <div id="cust-unlock-notice" class="cust-unlock-notice hidden"></div>
+
+        <!-- NAME FONT PICKER -->
+        <div class="field-item">
+          <label class="field-label">Kiểu chữ (Font) cho tên</label>
+          <div id="cust-font-picker" class="cust-picker-grid"></div>
+        </div>
+
+        <!-- NAME COLOR PICKER -->
+        <div class="field-item">
+          <label class="field-label">Màu sắc tên hiển thị</label>
+          <div id="cust-color-picker" class="cust-color-grid"></div>
+          <div id="cust-hsv-section" class="cust-hsv-section hidden">
+            <div class="cust-hsv-header">
+              <div id="cust-hsv-slot-tabs" class="cust-hsv-slot-tabs">
+                <button type="button" id="cust-slot-from" class="cust-hsv-slot-btn active" data-slot="from">
+                  <span class="cust-slot-dot"></span>
+                  <span>Màu 1</span>
+                </button>
+                <button type="button" id="cust-slot-to" class="cust-hsv-slot-btn" data-slot="to">
+                  <span class="cust-slot-dot"></span>
+                  <span>Màu 2</span>
+                </button>
+              </div>
+              <span id="cust-hsv-hex-badge" class="cust-hsv-hex-badge">#2DD4BF</span>
+            </div>
+            <div class="cust-hsv-sv-wrap">
+              <canvas id="cust-hsv-sv-canvas" class="cust-hsv-sv-canvas" width="280" height="176"></canvas>
+              <span id="cust-hsv-sv-thumb" class="cust-hsv-sv-thumb" aria-hidden="true"></span>
+            </div>
+            <div class="cust-hsv-hue-wrap">
+              <canvas id="cust-hsv-hue-canvas" class="cust-hsv-hue-canvas" width="280" height="26"></canvas>
+              <span id="cust-hsv-hue-thumb" class="cust-hsv-hue-thumb" aria-hidden="true"></span>
+            </div>
+            <div id="cust-grad-presets" class="cust-grad-presets"></div>
+          </div>
+        </div>
+
+        <!-- 100+ WORDS MILESTONE BADGE CUSTOMIZATION -->
+        <div id="cust-milestone-badge-box" class="field-item cust-milestone-box hidden">
+          <label class="field-label">Tùy biến màu huy hiệu Đóng Góp (100+ từ)</label>
+          <div class="cust-milestone-preview-row">
+            <span id="cust-milestone-badge-preview"></span>
+            <span class="field-hint">Chọn 2 màu chuyển sắc riêng cho huy hiệu Người đóng góp của bạn.</span>
+          </div>
+          <div class="badge-grad-row">
+            <label class="badge-grad-field">
+              <span>Màu 1</span>
+              <input type="color" id="cust-badge-grad-from" class="grad-color-input" value="#f472b6" />
+            </label>
+            <label class="badge-grad-field">
+              <span>Màu 2</span>
+              <input type="color" id="cust-badge-grad-to" class="grad-color-input" value="#60a5fa" />
+            </label>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+            <button type="button" id="btn-reset-milestone-colors" class="btn-secondary-sm">Đặt lại mặc định</button>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" id="btn-cancel-cust" class="btn-secondary-sm">Hủy</button>
+          <button type="submit" id="btn-save-cust" class="btn-primary">Lưu hồ sơ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STICKER PICKER MODAL -->
+  <div id="sticker-picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Chọn nhãn dán">
+    <div class="bottom-sheet-card sticker-picker-card">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-header sticker-sheet-header">
+        <div class="sticker-search-wrap">
+          <svg class="sticker-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7.5"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+          <input type="search" id="input-sticker-search" class="sticker-search-input" placeholder="Tìm kiếm nhãn dán..." autocomplete="off" />
+          <button type="button" id="btn-clear-sticker-search" class="sticker-search-clear hidden" aria-label="Xóa từ khóa tìm nhãn dán">×</button>
+        </div>
+        <button type="button" id="btn-close-sticker-modal" class="sheet-close-btn" aria-label="Đóng kho nhãn dán">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="sticker-pack-tabs" class="sticker-pack-tabs" role="tablist" aria-label="Bộ nhãn dán">
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="upload" title="Tải nhãn dán mới" aria-label="Tải nhãn dán mới">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/>
+          </svg>
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn active" data-sticker-tab="bun" title="Thỏ Bun" aria-label="Thỏ Bun">
+          <img src="/stickers/bun-cheer.gif" alt="Thỏ Bun" />
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="capoo" title="BugCat Capoo" aria-label="BugCat Capoo">
+          <img src="/stickers/capoo-heart.gif" alt="BugCat Capoo" />
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="tonton" title="Tonton Friends" aria-label="Tonton Friends">
+          <img src="/stickers/tonton-dance.gif" alt="Tonton Friends" />
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="pusheen" title="Mèo Cute" aria-label="Mèo Cute">
+          <img src="/stickers/cat-peach-happy.gif" alt="Mèo Cute" />
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="noel" title="Giáng Sinh" aria-label="Giáng Sinh">
+          <img src="/stickers/noel-santa.gif" alt="Giáng Sinh" />
+        </button>
+        <button type="button" class="sticker-pack-tab sticker-pack-icon-btn" data-sticker-tab="community" title="Cộng đồng" aria-label="Cộng đồng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 20.5s-6.5-4.3-8.5-8.2C2 9.4 3.6 6 7 6c1.9 0 3.6 1 5 2.5C13.4 7 15.1 6 17 6c3.4 0 5 3.4 3.5 6.3-2 3.9-8.5 8.2-8.5 8.2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="sticker-grid-container" class="sticker-sections-scroll"></div>
+
+      <div id="sticker-upload-panel" class="sticker-upload-panel hidden">
+        <div class="sticker-upload-preview-row">
+          <div id="sticker-upload-preview-box" class="sticker-upload-preview-box">
+            <span style="font-size:0.68rem;color:var(--text-muted);">Ảnh</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+            <input type="text" id="input-user-sticker-name" class="form-input" maxlength="40" placeholder="Tên nhãn dán (VD: Thỏ Bun vui vẻ)..." />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="file" id="input-user-sticker-file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+              <button type="button" id="btn-pick-user-sticker-file" class="btn-secondary-sm">Chọn ảnh / GIF</button>
+              <button type="button" id="btn-submit-user-sticker" class="btn-primary-sm">Gửi duyệt</button>
+            </div>
+          </div>
+        </div>
+        <p class="field-hint" style="margin:0;">Nhãn dán bạn tải lên sẽ được Quản trị viên duyệt trước khi hiển thị cho mọi người (Admin tự duyệt ngay).</p>
+        <div id="sticker-my-status-list" class="sticker-my-status-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN DEDICATED COMMUNITY SEARCH PAGE -->
+  <div id="community-search-page" class="community-search-page hidden" role="dialog" aria-modal="true" aria-label="Tìm kiếm cộng đồng">
+    <div class="comm-sp-shell">
+      <header class="comm-sp-header">
+        <button type="button" id="btn-close-community-search" class="comm-sp-back-btn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="comm-sp-input-wrap">
+          <input
+            type="search"
+            id="comm-search-input"
+            class="comm-sp-input"
+            placeholder="Tìm bài viết, #tag hoặc người dùng..."
+            maxlength="80"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <button type="button" id="btn-clear-comm-search" class="comm-sp-clear-btn hidden" aria-label="Xóa từ khóa">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button type="button" class="comm-sp-kb-btn" data-open-jrai-kb="comm-search-input" title="Mở bàn phím tiếng Jrai" aria-label="Mở bàn phím tiếng Jrai">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/>
+              <line x1="8" y1="15" x2="16" y2="15"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-submit-comm-search" class="comm-sp-submit-btn">Tìm kiếm</button>
+
+        <div class="comm-sp-more-wrap hidden" id="comm-sp-more-wrap">
+          <button type="button" id="btn-comm-search-more" class="comm-sp-more-btn" aria-label="Tùy chọn sắp xếp" title="Sắp xếp kết quả">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>
+            </svg>
+          </button>
+          <div id="comm-search-sort-popover" class="comm-sp-sort-popover hidden" role="menu">
+            <div class="comm-sp-sort-title">Sắp xếp theo</div>
+            <button type="button" class="comm-sp-sort-option active" data-comm-sort="relevance">Liên quan nhất</button>
+            <button type="button" class="comm-sp-sort-option" data-comm-sort="newest">Mới nhất</button>
+            <button type="button" class="comm-sp-sort-option" data-comm-sort="top">Nổi bật nhất</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DISCOVERY / SUGGESTIONS / TRENDING (BEFORE SUBMIT) -->
+      <div id="comm-search-discovery-view" class="comm-sp-body">
+        <div id="comm-sp-recent-wrap" class="comm-sp-section hidden"></div>
+
+        <div class="comm-sp-section">
+          <div class="comm-sp-section-head">
+            <h3 class="comm-sp-section-title">Bạn có thể thích</h3>
+            <button type="button" id="btn-refresh-comm-suggestions" class="comm-sp-refresh-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <span>Làm mới</span>
+            </button>
+          </div>
+          <div id="comm-sp-you-may-like-list" class="comm-sp-suggest-list"></div>
+        </div>
+
+        <div class="comm-sp-divider"></div>
+
+        <div class="comm-sp-section">
+          <div id="comm-sp-trending-tabs" class="comm-sp-trending-tabs" role="tablist">
+            <button type="button" class="comm-sp-trending-tab active" data-trending-tab="topics">Nội dung tìm kiếm thịnh hành</button>
+            <button type="button" class="comm-sp-trending-tab" data-trending-tab="creators">Thành viên nổi bật</button>
+          </div>
+          <div id="comm-sp-trending-list" class="comm-sp-trending-list"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 1B: LIVE TYPEAHEAD AUTOCOMPLETE -->
+      <div id="comm-search-autocomplete-view" class="comm-sp-body hidden">
+        <div id="comm-sp-autocomplete-list" class="comm-sp-autocomplete-list"></div>
+      </div>
+
+      <!-- VIEW 2: CATEGORIZED SEARCH RESULTS (TOP, POSTS, VIDEOS, PHOTOS, USERS, WORDS) -->
+      <div id="comm-search-results-view" class="comm-sp-results-wrap hidden">
+        <div id="comm-search-result-tabs" class="comm-sp-result-tabs" role="tablist" aria-label="Loại kết quả tìm kiếm">
+          <button type="button" class="comm-sp-res-tab active" data-search-tab="top">Top</button>
+          <button type="button" class="comm-sp-res-tab" data-search-tab="posts">Bài đăng</button>
+          <button type="button" class="comm-sp-res-tab" data-search-tab="videos">Video</button>
+          <button type="button" class="comm-sp-res-tab" data-search-tab="photos">Ảnh</button>
+          <button type="button" class="comm-sp-res-tab" data-search-tab="users">Người dùng</button>
+          <button type="button" class="comm-sp-res-tab" data-search-tab="words">Từ vựng</button>
+        </div>
+        <div id="comm-search-results-body" class="comm-sp-results-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME NOEL V4.6.0 POPUP -->
+  <div id="welcome-noel-modal" class="welcome-noel-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-noel-heading">
+    <div class="welcome-noel-card">
+      <div class="welcome-noel-header">
+        <div class="welcome-noel-kicker">
+          <svg class="welcome-tree-gifts-svg" viewBox="0 0 64 46" width="44" height="32" aria-hidden="true">
+            <!-- Ground snow shadow -->
+            <ellipse cx="32" cy="43" rx="28" ry="2.5" fill="rgba(148,163,184,0.28)"/>
+            <!-- Left Gift Box (Blue + White ribbon) -->
+            <rect x="6" y="29" width="12" height="12" rx="1.8" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+            <rect x="11" y="29" width="2" height="12" fill="#FFFFFF"/>
+            <rect x="6" y="33.5" width="12" height="2" fill="#FFFFFF"/>
+            <path d="M9.5 29 C8 26.5 11.5 26 12 29 C12.5 26 16 26.5 14.5 29" fill="none" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Christmas Tree Trunk -->
+            <rect x="29.5" y="34" width="5" height="7" rx="1" fill="#78350F"/>
+            <!-- Christmas Tree Tiers -->
+            <polygon points="32,18 17,35 47,35" fill="#15803D" stroke="#14532D" stroke-width="1" stroke-linejoin="round"/>
+            <polygon points="32,11 20,26 44,26" fill="#16A34A" stroke="#14532D" stroke-width="1" stroke-linejoin="round"/>
+            <polygon points="32,4.5 23.5,17 40.5,17" fill="#22C55E" stroke="#14532D" stroke-width="1" stroke-linejoin="round"/>
+            <!-- Gold Star on Top -->
+            <polygon points="32,0.5 33.4,3.4 36.6,3.8 34.3,6 34.9,9.2 32,7.6 29.1,9.2 29.7,6 27.4,3.8 30.6,3.4" fill="#FACC15" stroke="#CA8A04" stroke-width="0.7" stroke-linejoin="round"/>
+            <!-- Ornaments -->
+            <circle cx="29" cy="14" r="1.4" fill="#EF4444"/>
+            <circle cx="35.5" cy="15.5" r="1.3" fill="#FACC15"/>
+            <circle cx="26.5" cy="23" r="1.5" fill="#FACC15"/>
+            <circle cx="34" cy="22" r="1.5" fill="#EF4444"/>
+            <circle cx="38" cy="24.5" r="1.3" fill="#38BDF8"/>
+            <circle cx="24" cy="31.5" r="1.6" fill="#EF4444"/>
+            <circle cx="31.5" cy="30" r="1.5" fill="#FDE047"/>
+            <circle cx="39" cy="32" r="1.5" fill="#EF4444"/>
+            <!-- Right Gift Boxes (Red + Yellow ribbon, Gold mini box) -->
+            <rect x="44" y="27" width="13" height="14" rx="1.8" fill="#DC2626" stroke="#991B1B" stroke-width="1"/>
+            <rect x="49.5" y="27" width="2.2" height="14" fill="#FDE047"/>
+            <rect x="44" y="32.5" width="13" height="2.2" fill="#FDE047"/>
+            <path d="M47.8 27 C46.2 24.3 50 23.8 50.6 27 C51.2 23.8 55 24.3 53.4 27" fill="none" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="53" y="34" width="8" height="7" rx="1.4" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+            <rect x="56.3" y="34" width="1.5" height="7" fill="#FFFFFF"/>
+            <rect x="53" y="36.8" width="8" height="1.4" fill="#FFFFFF"/>
+          </svg>
+          <span>JraiFast</span>
+          <span aria-hidden="true">·</span>
+          <span>Phiên bản 4.6.0</span>
+        </div>
+        <div class="welcome-header-controls">
+          <button type="button" id="btn-welcome-close-x" class="sheet-close-btn" aria-label="Đóng thông báo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="welcome-noel-body">
+        <div class="welcome-noel-intro-block">
+          <h2 id="welcome-noel-heading" class="welcome-noel-title">Xin chào, mừng bạn đến với JraiFast!</h2>
+          <p class="welcome-noel-intro">Cùng tra từ điển song ngữ Việt – Jrai siêu tốc, luyện tập từ vựng mỗi ngày và kết nối cộng đồng gìn giữ bản sắc dân tộc.</p>
+        </div>
+
+        <div class="welcome-noel-divider"></div>
+
+        <div class="welcome-noel-section">
+          <p class="welcome-noel-section-label">Điểm mới trên phiên bản 4.6.0</p>
+          <ul class="welcome-noel-release-list">
+            <li><strong>Logo Chữ J Sấm Sét mới</strong>: Tinh chỉnh lại biểu tượng nhận diện lấy cảm hứng từ nét chữ J kết hợp tia sét vàng sắc nét, rõ ràng ngay cả ở kích thước nhỏ.</li>
+            <li><strong>Chuyển tab &amp; điều hướng êm ái toàn hệ thống</strong>: Giảm tốc độ lướt tab và lò xo thanh điều hướng để chuyển cảnh dịu mắt hơn, đồng thời tối ưu cuộn bảng tin, bảng vàng và độ nhạy cảm ứng.</li>
+          </ul>
+        </div>
+
+        <div class="welcome-noel-divider"></div>
+
+        <p class="welcome-noel-wish">Chúc bạn có những giờ học tiếng Jrai thật hứng khởi và nhiều niềm vui cùng cộng đồng!</p>
+
+        <div class="welcome-audio-mode-wrap" role="group" aria-label="Tùy chọn âm thanh khi đóng thông báo">
+          <div class="welcome-audio-mode-head">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <span>Âm thanh Giáng Sinh</span>
+          </div>
+          <div class="welcome-audio-mode-grid">
+            <button type="button" id="btn-welcome-audio-stop-close" class="welcome-audio-mode-btn active" data-welcome-audio-mode="stop">
+              Tắt âm khi tắt pop-up
+            </button>
+            <button type="button" id="btn-welcome-audio-keep-close" class="welcome-audio-mode-btn" data-welcome-audio-mode="keep">
+              Giữ nguyên âm thanh dù tắt pop-up
+            </button>
+          </div>
+        </div>
+
+        <div class="welcome-noel-actions">
+          <button type="button" id="btn-welcome-snooze-24h" class="btn-welcome-snooze">Ẩn trong 24h</button>
+          <button type="button" id="btn-welcome-close" class="btn-welcome-close">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING JRAI VIRTUAL KEYBOARD DOCK -->
+  <div id="jrai-keyboard-dock" class="jrai-keyboard-dock hidden" role="region" aria-label="Bàn phím tiếng Jrai">
+    <div class="jrai-kb-header">
+      <div class="jrai-kb-title-wrap">
+        <span class="jrai-kb-title">Bàn phím Jrai</span>
+        <span id="jrai-kb-target-hint" class="jrai-kb-target-hint">Chạm phím để chèn nhanh</span>
+      </div>
+      <div class="jrai-kb-head-actions">
+        <button type="button" id="btn-jrai-kb-sys" class="jrai-key-close-btn is-sys-toggle" title="Bật/tắt bàn phím hệ thống khi gõ" aria-pressed="false">Phím máy</button>
+        <button type="button" id="btn-close-jrai-kb" class="jrai-key-close-btn">Đóng</button>
+      </div>
+    </div>
+    <div class="jrai-kb-mode-tabs" role="tablist" aria-label="Chế độ bàn phím Jrai">
+      <button type="button" class="jrai-kb-mode-tab active" data-jrai-kb-tab="abc" role="tab" aria-selected="true">Jrai + ABC</button>
+      <button type="button" class="jrai-kb-mode-tab" data-jrai-kb-tab="full" role="tab" aria-selected="false">Bảng chữ Jrai</button>
+      <button type="button" class="jrai-kb-mode-tab" data-jrai-kb-tab="sym" role="tab" aria-selected="false">123 &amp; Dấu</button>
+    </div>
+    <div id="jrai-kb-rows" class="jrai-kb-rows"></div>
+  </div>
+
+  <!-- CHRISTMAS BACKGROUND AUDIO (PLAYS WHILE WELCOME POPUP IS OPEN) -->
+  <audio id="noel-bgm-audio" src="/assets/noel-bgm.mp3?v=316" loop preload="auto" playsinline></audio>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- APPLICATION LOGIC -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

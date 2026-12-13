@@ -1,0 +1,421 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator identity record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public member profile, customization, and leaderboard score summary (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "nameFont": { "type": "string", "enum": ["default", "modern", "bubble", "condensed", "soft", "pixel_serif", "arcade", "serif", "bold_sans", "tech", "gothic", "script", "editor", "poster", "deco", "squeeze", "ginto", "sakura", "mint", "pixel", "neo", "handwritten", "mono", "display"] },
+        "nameColor": { "type": "string", "enum": ["solid", "gradient", "neon", "cartoon", "pop", "gummy", "prism", "default", "sky", "emerald", "gold", "rose", "violet", "gradient-sunset", "gradient-ocean", "custom-gradient"] },
+        "nameGradientFrom": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "nameGradientTo": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "badgeGradientFrom": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "badgeGradientTo": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "pointsMonth": { "type": "integer" },
+        "pointsAll": { "type": "integer" },
+        "wordsAdded": { "type": "integer" },
+        "quizCount": { "type": "integer" },
+        "bestQuizScore": { "type": "integer" },
+        "lastQuizId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "badges": { "type": "array", "description": "Up to 15 custom emblem or image badge objects." },
+        "suppressedAutoBadges": { "type": "array", "description": "Up to 25 suppressed auto badge keys." },
+        "lastWordId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "pointsMonth", "pointsAll", "wordsAdded", "joinedAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII isolated from public user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 15, "description": "Vietnam mobile number starting with +84." },
+        "authType": { "type": "string", "enum": ["google", "username"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "UsernameRecord": {
+      "title": "UsernameRecord",
+      "description": "Maps unique username to Firebase Auth account.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "uid", "authEmail", "createdAt"]
+    },
+    "CustomBadge": {
+      "title": "CustomBadge",
+      "description": "Admin-managed reusable custom badge with custom name, SVG icon, or uploaded image.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "enum": ["gray", "silver", "green", "blue", "purple", "rose", "gold", "gradient"] },
+        "gradientFrom": { "type": "string", "maxLength": 7 },
+        "gradientTo": { "type": "string", "maxLength": 7 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "icon", "color", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SystemBadgeOverride": {
+      "title": "SystemBadgeOverride",
+      "description": "Admin customization for a system default automatic badge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "enum": ["gray", "silver", "green", "blue", "purple", "rose", "gold", "gradient"] },
+        "gradientFrom": { "type": "string", "maxLength": 7 },
+        "gradientTo": { "type": "string", "maxLength": 7 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "icon", "color", "updatedBy", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follow relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "targetUid", "createdAt"]
+    },
+    "CustomWord": {
+      "title": "CustomWord",
+      "description": "Community-contributed Vietnamese-Jrai dictionary entry with moderation status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tiengViet": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tiengJrai": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "loaiTu": { "type": "string", "maxLength": 60 },
+        "viDuViet": { "type": "string", "maxLength": 400 },
+        "viDuJrai": { "type": "string", "maxLength": 400 },
+        "amThanhJrai": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectReason": { "type": "string", "maxLength": 200 },
+        "reviewedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "contributedBy": { "type": "string", "maxLength": 80 },
+        "contributedByUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tiengViet", "tiengJrai", "loaiTu", "contributedBy", "contributedByUserId", "createdAt", "updatedAt"]
+    },
+    "ThreadPost": {
+      "title": "ThreadPost",
+      "description": "Community discussion post with optional photo, video, or sticker attachments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["user", "admin"] },
+        "tag": { "type": "string", "maxLength": 40 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "media": { "type": "array", "description": "Up to 4 attached photo or video items." },
+        "sticker": { "type": "object", "description": "Optional attached sticker object (id, name, url)." },
+        "isPinned": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["approved", "pending_review", "rejected"] },
+        "moderationReason": { "type": "string", "maxLength": 200 },
+        "moderatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moderatedAt": { "type": "string", "format": "date-time" },
+        "likesCount": { "type": "integer" },
+        "repliesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "authorRole", "tag", "content", "isPinned", "likesCount", "repliesCount", "createdAt", "updatedAt"]
+    },
+    "SavedThread": {
+      "title": "SavedThread",
+      "description": "User bookmarked community post reference.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "uid", "createdAt"]
+    },
+    "ThreadLike": {
+      "title": "ThreadLike",
+      "description": "Per-user like record on a thread.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "ThreadReply": {
+      "title": "ThreadReply",
+      "description": "Reply to a community discussion post, supporting optional photo/short video (<10s) and sticker.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["user", "admin"] },
+        "text": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "media": { "type": "array", "description": "Optional single image or <10s video item." },
+        "sticker": { "type": "object", "description": "Optional attached sticker object (id, name, url)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "authorRole", "text", "createdAt"]
+    },
+    "Sticker": {
+      "title": "Sticker",
+      "description": "Community-uploaded (pending approval) or Admin-created animated/static sticker.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 30 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectReason": { "type": "string", "maxLength": 200 },
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 80 },
+        "creatorRole": { "type": "string", "enum": ["user", "admin"] },
+        "reviewedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "imageUrl", "status", "creatorUid", "creatorName", "creatorRole", "createdAt", "updatedAt"]
+    },
+    "FavoriteWord": {
+      "title": "FavoriteWord",
+      "description": "User bookmarked favorite dictionary word synced in Firestore.",
+      "type": "object",
+      "properties": {
+        "wordId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tiengViet": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tiengJrai": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["wordId", "uid", "tiengViet", "tiengJrai", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded 10-word recall practice result.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "score", "total", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-on-1 direct message thread (accepted mutual/approved chat or pending stranger message request).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array", "description": "Sorted 2-element array [participantA, participantB]." },
+        "status": { "type": "string", "enum": ["accepted", "pending", "declined"] },
+        "requestedBy": { "type": "string", "maxLength": 128 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "readAtA": { "type": "integer" },
+        "readAtB": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantA", "participantB", "participantIds", "lastMessageText", "lastSenderUid", "lastMessageAt", "readAtA", "readAtB", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a direct message conversation (text, sticker, photo, video, or voice audio).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "maxLength": 1000 },
+        "sticker": { "type": "object", "description": "Optional attached sticker object (id, name, url)." },
+        "media": { "type": "array", "description": "Optional single image, video, or voice audio attachment." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "text", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app activity notification for new posts from followed accounts, likes, comments, and new followers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["follow_post", "like_post", "reply_post", "follow_user"] },
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "replyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "previewText": { "type": "string", "maxLength": 220 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "senderUid", "senderName", "type", "previewText", "isRead", "createdAt"]
+    },
+    "AppAppearanceConfig": {
+      "title": "AppAppearanceConfig",
+      "description": "Global application appearance settings managed by administrators and synced live to all users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "globalFont": {
+          "type": "string",
+          "enum": [
+            "be_vietnam_pro",
+            "lora",
+            "plus_jakarta",
+            "quicksand",
+            "nunito",
+            "lexend",
+            "montserrat",
+            "space_grotesk",
+            "inter",
+            "merriweather",
+            "playfair",
+            "eb_garamond",
+            "comfortaa",
+            "baloo2",
+            "patrick_hand",
+            "chakra_petch",
+            "jetbrains_mono",
+            "oswald",
+            "philosopher",
+            "josefin_sans",
+            "editor",
+            "poster",
+            "bubble",
+            "deco",
+            "squeeze"
+          ]
+        },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "globalFont", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role directory."
+    },
+    "/username_directory/{username}": {
+      "schema": { "$ref": "#/entities/UsernameRecord" },
+      "description": "Maps unique username to Firebase Auth account."
+    },
+    "/custom_badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/CustomBadge" },
+      "description": "Admin-managed library of custom badges and uploaded emblems."
+    },
+    "/system_badge_overrides/{badgeKey}": {
+      "schema": { "$ref": "#/entities/SystemBadgeOverride" },
+      "description": "Admin customizations for default automatic system badges."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppAppearanceConfig" },
+      "description": "Global site-wide font and appearance configuration controlled by administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public user profiles and leaderboard scores."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner/Admin-only private user contact info."
+    },
+    "/users/{userId}/favorites/{wordId}": {
+      "schema": { "$ref": "#/entities/FavoriteWord" },
+      "description": "User bookmarked favorite words."
+    },
+    "/users/{userId}/saved_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/SavedThread" },
+      "description": "User bookmarked community discussion posts."
+    },
+    "/users/{userId}/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "User 10-word practice quiz attempt history."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Follow relationships between users."
+    },
+    "/custom_words/{wordId}": {
+      "schema": { "$ref": "#/entities/CustomWord" },
+      "description": "Contributed bilingual dictionary entries."
+    },
+    "/stickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/Sticker" },
+      "description": "User-submitted (pending approval) and admin-created stickers."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ThreadPost" },
+      "description": "Community discussion threads."
+    },
+    "/threads/{threadId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/ThreadLike" },
+      "description": "Thread likes subcollection."
+    },
+    "/threads/{threadId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/ThreadReply" },
+      "description": "Thread replies subcollection."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct message conversations (accepted friends or pending stranger message requests)."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct messages subcollection restricted to conversation participants."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user activity notifications for followed posts, likes, comments, and followers."
+    }
+  }
+}
