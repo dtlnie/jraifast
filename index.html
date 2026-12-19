@@ -12,7 +12,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Comfortaa:wght@400;500;600;700&family=DynaPuff:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Pacifico&family=Patrick+Hand&family=Philosopher:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Comfortaa:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=DynaPuff:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Patrick+Hand&family=Philosopher:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700;900&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -1060,7 +1060,7 @@
             </div>
 
             <div class="info-meta-row">
-              <span>Phiên bản: 4.6.0</span>
+              <span>Phiên bản: 4.7.2</span>
               <span class="dot-sep">·</span>
               <span>Tác giả: TungLam</span>
               <span class="dot-sep">·</span>
@@ -1580,6 +1580,20 @@
           </div>
           <input type="range" id="input-setting-font-size" class="settings-range-input" min="12.5" max="18.5" step="0.5" value="14.4" aria-label="Điều chỉnh kích cỡ chữ" />
 
+          <div class="settings-sub-row app-font-picker-section">
+            <div class="settings-card-head">
+              <span class="settings-toggle-title">Kiểu chữ ứng dụng (Font)</span>
+              <span id="setting-app-font-value" class="settings-value-badge">Mặc định</span>
+            </div>
+            <div id="settings-app-font-groups" class="app-font-group-tabs" role="tablist" aria-label="Nhóm font chữ">
+              <button type="button" class="app-font-group-tab active" data-font-group="all" role="tab" aria-selected="true">Tất cả</button>
+              <button type="button" class="app-font-group-tab" data-font-group="style" role="tab" aria-selected="false">Kiểu mẫu</button>
+              <button type="button" class="app-font-group-tab" data-font-group="clean" role="tab" aria-selected="false">Gọn nét</button>
+            </div>
+            <div id="settings-app-font-strip" class="app-font-strip" role="listbox" aria-label="Chọn font ứng dụng"></div>
+            <span id="setting-app-font-note" class="settings-toggle-sub">Đồng nhất toàn web, sắc nét và chuẩn tiếng Việt – Jrai</span>
+          </div>
+
           <label class="settings-toggle-row">
             <span class="settings-toggle-meta">
               <span class="settings-toggle-title">Hiệu ứng tuyết rơi Giáng Sinh</span>
@@ -1748,7 +1762,7 @@
           </button>
 
           <button type="button" id="btn-reopen-welcome-from-settings" class="btn-secondary-full">
-            Mở lại bảng chào mừng v4.6.0 &amp; nghe nhạc Noel
+            Mở lại bảng chào mừng v4.7.2 &amp; nghe nhạc Noel
           </button>
         </section>
 
@@ -1791,7 +1805,7 @@
         <section class="settings-card">
           <div class="settings-card-head">
             <h4 class="settings-card-title">Lịch sử thay đổi từng phiên bản</h4>
-            <span class="settings-value-badge">v4.6.0</span>
+            <span class="settings-value-badge">v4.7.2</span>
           </div>
           <div id="settings-changelog-list" class="settings-changelog-list"></div>
           <button type="button" id="btn-reset-app-settings" class="btn-secondary-full" style="margin-top:6px;">
@@ -2373,7 +2387,50 @@
     </div>
   </div>
 
-  <!-- WELCOME NOEL V4.6.0 POPUP -->
+  <!-- FIRST-TIME JRAI AI VOICE NOTICE POPUP (5s LOCK) -->
+  <div id="jrai-audio-notice-modal" class="modal-backdrop jrai-audio-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jrai-audio-notice-title">
+    <div class="dialog-card jrai-audio-notice-card">
+      <div class="jrai-audio-notice-head">
+        <div class="jrai-audio-notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </div>
+        <div class="jrai-audio-notice-head-text">
+          <span class="jrai-audio-notice-kicker">Lưu ý khi nghe phát âm</span>
+          <h3 id="jrai-audio-notice-title" class="jrai-audio-notice-title">Giọng đọc tiếng Jrai bằng AI</h3>
+        </div>
+      </div>
+
+      <div class="jrai-audio-notice-body">
+        <p>Do gặp nhiều khó khăn và hạn chế trong quá trình thu âm trực tiếp cùng người bản xứ, nên hiện tại phần phát âm tiếng Jrai đang sử dụng tạm <strong>giọng đọc AI</strong> (tổng hợp phát âm dựa trên bảng chữ cái và quy tắc ghép vần tiếng Việt – Latinh).</p>
+        <p>Vì vậy, một số âm tiết hoặc thanh điệu đặc trưng của tiếng Jrai có thể chưa chuẩn xác hoàn toàn. <strong>Rất mong bạn thông cảm</strong> cho sự bất tiện này và hãy chung tay <strong>đóng góp thêm âm thanh bản xứ hoặc từ vựng mới</strong> giúp JraiFast hoàn thiện hơn. Chân thành cảm ơn các bạn rất nhiều!</p>
+      </div>
+
+      <div class="jrai-audio-notice-timer-wrap">
+        <div class="jrai-audio-notice-timer-meta">
+          <span id="jrai-audio-notice-status">Vui lòng đọc kỹ thông báo trước khi đóng</span>
+          <span id="jrai-audio-notice-countdown-badge" class="settings-value-badge">5s</span>
+        </div>
+        <div class="jrai-audio-notice-progress-track" aria-hidden="true">
+          <div id="jrai-audio-notice-progress-fill" class="jrai-audio-notice-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="jrai-audio-notice-actions">
+        <button type="button" id="btn-jrai-audio-notice-contribute" class="btn-welcome-snooze" disabled aria-disabled="true">
+          Đóng góp từ &amp; âm thanh
+        </button>
+        <button type="button" id="btn-jrai-audio-notice-close" class="btn-welcome-close" disabled aria-disabled="true">
+          Đã hiểu (5s)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME NOEL V4.7.2 POPUP -->
   <div id="welcome-noel-modal" class="welcome-noel-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-noel-heading">
     <div class="welcome-noel-card">
       <div class="welcome-noel-header">
@@ -2414,7 +2471,7 @@
           </svg>
           <span>JraiFast</span>
           <span aria-hidden="true">·</span>
-          <span>Phiên bản 4.6.0</span>
+          <span>Phiên bản 4.7.2</span>
         </div>
         <div class="welcome-header-controls">
           <button type="button" id="btn-welcome-close-x" class="sheet-close-btn" aria-label="Đóng thông báo">
@@ -2434,10 +2491,11 @@
         <div class="welcome-noel-divider"></div>
 
         <div class="welcome-noel-section">
-          <p class="welcome-noel-section-label">Điểm mới trên phiên bản 4.6.0</p>
+          <p class="welcome-noel-section-label">Điểm mới trên phiên bản 4.7.2</p>
           <ul class="welcome-noel-release-list">
-            <li><strong>Logo Chữ J Sấm Sét mới</strong>: Tinh chỉnh lại biểu tượng nhận diện lấy cảm hứng từ nét chữ J kết hợp tia sét vàng sắc nét, rõ ràng ngay cả ở kích thước nhỏ.</li>
-            <li><strong>Chuyển tab &amp; điều hướng êm ái toàn hệ thống</strong>: Giảm tốc độ lướt tab và lò xo thanh điều hướng để chuyển cảnh dịu mắt hơn, đồng thời tối ưu cuộn bảng tin, bảng vàng và độ nhạy cảm ứng.</li>
+            <li><strong>Bảo mật &amp; ổn định toàn diện</strong>: Bảo vệ API kiểm duyệt bằng xác thực đăng nhập &amp; giới hạn tần suất, bổ sung header bảo mật và kiểm tra an toàn liên kết ảnh/video.</li>
+            <li><strong>Tùy chỉnh Font chữ trực quan</strong>: Gọn gàng theo từng kiểu chữ (Editor, Poster, Bubble, Deco, SQUEEZE...) cùng nhiều lựa chọn 1 chữ hiển thị đúng font để dễ hình dung ngay trong Cài đặt.</li>
+            <li><strong>Lướt tab &amp; chuyển động siêu mượt</strong>: Hỗ trợ vuốt ngang đổi tab trực tiếp trên màn hình cảm ứng và chuẩn hóa dựng khung hình 2 nhịp giúp chuyển cảnh mượt tuyệt đối.</li>
           </ul>
         </div>
 

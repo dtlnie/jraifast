@@ -344,6 +344,26 @@ import {
   // ==========================================================================
   const APP_SETTINGS_KEY = 'jraifast_app_settings_v1';
   const GLOBAL_FONT_STORAGE_KEY = 'jraifast_global_font_v1';
+  const JRAI_AUDIO_NOTICE_SEEN_KEY = 'jraifast_jrai_audio_notice_seen_v1';
+  const APP_FONT_PICKER_OPTIONS = [
+    { key: 'be_vietnam_pro', label: 'Mặc định', group: 'all' },
+    { key: 'editor', label: 'Editor', group: 'style' },
+    { key: 'poster', label: 'Poster', group: 'style' },
+    { key: 'bubble', label: 'Bubble', group: 'style' },
+    { key: 'deco', label: 'Deco', group: 'style' },
+    { key: 'squeeze', label: 'SQUEEZE', group: 'style' },
+    { key: 'app_ios_threads', label: 'Gọn', group: 'clean' },
+    { key: 'app_tiktok', label: 'Mượt', group: 'clean' },
+    { key: 'app_discord', label: 'Êm', group: 'clean' },
+    { key: 'app_duolingo', label: 'Tròn', group: 'clean' },
+    { key: 'app_spotify', label: 'Sắc', group: 'clean' },
+    { key: 'app_youtube', label: 'Thẳng', group: 'clean' },
+    { key: 'app_notion', label: 'Sách', group: 'style' },
+    { key: 'lexend', label: 'Thoáng', group: 'clean' },
+    { key: 'space_grotesk', label: 'Hiện đại', group: 'clean' },
+    { key: 'patrick_hand', label: 'Viết tay', group: 'style' },
+    { key: 'jetbrains_mono', label: 'Đơn cách', group: 'clean' }
+  ];
   const DEFAULT_UI_THEME = {
     mode: 'default', // 'default' | 'accent' | 'full' | 'gradient'
     accentHex: '#1E40AF',
@@ -368,6 +388,7 @@ import {
   ];
   const DEFAULT_APP_SETTINGS = {
     fontSize: 14.4,
+    appFont: 'auto',
     snowfall: true,
     reducedMotion: false,
     welcomeAudio: true,
@@ -435,8 +456,33 @@ import {
 
   const CHANGELOG_VERSIONS = [
     {
+      version: 'v4.7.2',
+      date: 'Bảo mật & Chuẩn hóa hệ thống · Hiện tại',
+      items: [
+        'Tăng cường bảo mật máy chủ theo chuẩn vibe-check: thêm bộ header bảo mật (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), ẩn chữ ký Express và chặn truy cập tệp nhạy cảm.',
+        'Bảo vệ API kiểm duyệt nội dung bằng xác thực phiên đăng nhập, giới hạn tần suất gọi (rate limit), kiểm tra định dạng ảnh thực (magic bytes), kiểm tra nguồn gốc (CORS) và ẩn chi tiết lỗi nội bộ.',
+        'Tắt xuất source map bản build, cho phép micro cùng nguồn cho tin nhắn thoại, đồng bộ danh sách font trong Firestore Rules và bổ sung bộ kiểm tra an toàn liên kết ảnh/video.'
+      ]
+    },
+    {
+      version: 'v4.7.1',
+      date: 'Tinh chỉnh tên font chữ',
+      items: [
+        'Làm gọn nhãn chọn font chữ trong Cài đặt: bỏ toàn bộ tên ứng dụng ngoài, giữ tên kiểu chữ hoặc 1 chữ mẫu hiển thị trực tiếp bằng đúng font đó để người dùng dễ hình dung.'
+      ]
+    },
+    {
+      version: 'v4.7.0',
+      date: 'Font tùy chỉnh, Lướt tab & Thông báo AI',
+      items: [
+        'Tối ưu chuyển động & lướt tab: bổ sung cử chỉ vuốt ngang chuyển tab trực tiếp trên màn hình cảm ứng, khóa chiều cao vùng nội dung và dựng khung hình 2 nhịp giúp chuyển tab mượt tuyệt đối.',
+        'Cho phép người dùng tự chọn font chữ ứng dụng ngay trong Cài đặt với bộ kiểu chữ đa dạng (Editor, Poster, Bubble, Deco, SQUEEZE cùng nhiều nét chữ gọn, mượt, tròn, có chân).',
+        'Thêm pop-up giải thích giọng đọc AI tiếng Jrai (hiển thị lần đầu bấm nghe, cho phép đóng sau 5 giây) để người dùng hiểu rõ và chung tay đóng góp bản thu âm/từ vựng.'
+      ]
+    },
+    {
       version: 'v4.6.0',
-      date: 'Logo mới & Mượt toàn hệ thống · Hiện tại',
+      date: 'Logo mới & Mượt toàn hệ thống',
       items: [
         'Làm mới logo chính thức Chữ J Sấm Sét theo mẫu vẽ tay: thanh ngang đỉnh chữ J rõ nét kết hợp thân tia sét sắc sảo và đuôi móc J vuốt nhọn hiện đại.',
         'Điều chỉnh tốc độ chuyển tab và sóng thanh điều hướng chậm rãi, êm ái hơn (350ms chuyển trang, lò xo trượt lướt mượt đồng bộ).',
@@ -788,6 +834,7 @@ import {
       }
       return {
         fontSize: sanitizeFontSize(raw.fontSize ?? DEFAULT_APP_SETTINGS.fontSize),
+        appFont: (raw.appFont && raw.appFont !== 'auto') ? sanitizeGlobalAppFont(raw.appFont) : 'auto',
         snowfall: typeof raw.snowfall === 'boolean' ? raw.snowfall : DEFAULT_APP_SETTINGS.snowfall,
         reducedMotion: typeof raw.reducedMotion === 'boolean' ? raw.reducedMotion : DEFAULT_APP_SETTINGS.reducedMotion,
         welcomeAudio: typeof raw.welcomeAudio === 'boolean' ? raw.welcomeAudio : DEFAULT_APP_SETTINGS.welcomeAudio,
@@ -812,10 +859,19 @@ import {
     } catch {}
   }
 
+  function resolveEffectiveAppFontKey() {
+    const chosen = state.appSettings?.appFont;
+    if (chosen && chosen !== 'auto') {
+      return sanitizeGlobalAppFont(chosen);
+    }
+    return sanitizeGlobalAppFont(state.cloudGlobalFont || 'be_vietnam_pro');
+  }
+
   function applyAppSettings() {
     const s = state.appSettings || DEFAULT_APP_SETTINGS;
     const root = document.documentElement;
     root.style.setProperty('--app-font-size', `${sanitizeFontSize(s.fontSize)}px`);
+    applyGlobalAppFont(resolveEffectiveAppFontKey(), true);
     root.setAttribute('data-snowfall', s.snowfall ? 'on' : 'off');
     root.setAttribute('data-reduced-motion', s.reducedMotion ? 'on' : 'off');
     applyUiThemeToRoot();
@@ -976,7 +1032,9 @@ import {
       h: 224,
       s: 0.83,
       v: 0.69
-    }
+    },
+    cloudGlobalFont: 'be_vietnam_pro',
+    activeFontPickerGroup: 'all'
   };
 
   // ==========================================================================
@@ -984,6 +1042,7 @@ import {
   // ==========================================================================
   const el = {
     html: document.documentElement,
+    mainContent: document.querySelector('.main-content'),
     headerBrandLogo: document.getElementById('header-brand-logo'),
     brandLogoActiveLabel: document.getElementById('brand-logo-active-label'),
     statBadge: document.getElementById('dictionary-stat-badge'),
@@ -1310,6 +1369,16 @@ import {
     settingsFontPreviewBox: document.getElementById('settings-font-preview-box'),
     settingsFontPresets: document.getElementById('settings-font-presets'),
     inputSettingFontSize: document.getElementById('input-setting-font-size'),
+    settingAppFontValue: document.getElementById('setting-app-font-value'),
+    settingsAppFontGroups: document.getElementById('settings-app-font-groups'),
+    settingsAppFontStrip: document.getElementById('settings-app-font-strip'),
+    settingAppFontNote: document.getElementById('setting-app-font-note'),
+    jraiAudioNoticeModal: document.getElementById('jrai-audio-notice-modal'),
+    jraiAudioNoticeStatus: document.getElementById('jrai-audio-notice-status'),
+    jraiAudioNoticeCountdownBadge: document.getElementById('jrai-audio-notice-countdown-badge'),
+    jraiAudioNoticeProgressFill: document.getElementById('jrai-audio-notice-progress-fill'),
+    btnJraiAudioNoticeContribute: document.getElementById('btn-jrai-audio-notice-contribute'),
+    btnJraiAudioNoticeClose: document.getElementById('btn-jrai-audio-notice-close'),
     toggleSettingSnowfall: document.getElementById('toggle-setting-snowfall'),
     toggleSettingReducedMotion: document.getElementById('toggle-setting-reduced-motion'),
     toggleSettingWelcomeAudio: document.getElementById('toggle-setting-welcome-audio'),
@@ -1816,7 +1885,11 @@ import {
 
     subscribeGlobalAppAppearance(
       cfg => {
-        applyGlobalAppFont(cfg.globalFont, true);
+        state.cloudGlobalFont = sanitizeGlobalAppFont(cfg.globalFont);
+        if (!state.appSettings?.appFont || state.appSettings.appFont === 'auto') {
+          applyGlobalAppFont(state.cloudGlobalFont, false);
+          syncSettingsModalUI();
+        }
       },
       () => {}
     );
@@ -2874,7 +2947,7 @@ import {
     }
   }
 
-  const WELCOME_SNOOZE_KEY = 'jraifast_welcome_4_6_0_snooze_until';
+  const WELCOME_SNOOZE_KEY = 'jraifast_welcome_4_7_2_snooze_until';
   let welcomeAudioUnlockCleanup = null;
   let welcomeAudioStateBound = false;
 
@@ -4363,6 +4436,49 @@ import {
     syncUiThemeSettingsUI();
   }
 
+  function renderSettingsAppFontStrip() {
+    if (!el.settingsAppFontStrip) return;
+    const activeFontKey = resolveEffectiveAppFontKey();
+    const activeGroup = state.activeFontPickerGroup || 'all';
+    const filtered = APP_FONT_PICKER_OPTIONS.filter(opt => {
+      if (activeGroup === 'all') return true;
+      return opt.group === activeGroup || opt.key === 'be_vietnam_pro';
+    });
+
+    el.settingsAppFontGroups?.querySelectorAll('[data-font-group]').forEach(btn => {
+      const isSelected = btn.getAttribute('data-font-group') === activeGroup;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+    });
+
+    el.settingsAppFontStrip.innerHTML = '';
+    filtered.forEach(opt => {
+      const cfg = getGlobalAppFontConfig(opt.key);
+      const isActive = opt.key === activeFontKey;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `app-font-chip${isActive ? ' active' : ''}`;
+      chip.setAttribute('role', 'option');
+      chip.setAttribute('aria-selected', String(isActive));
+      chip.setAttribute('data-app-font', opt.key);
+      chip.style.fontFamily = cfg.fontFamily;
+      if (opt.key === 'squeeze') {
+        chip.style.letterSpacing = '0.03em';
+      }
+      chip.textContent = opt.label;
+      el.settingsAppFontStrip.appendChild(chip);
+    });
+
+    const activeOpt = APP_FONT_PICKER_OPTIONS.find(o => o.key === activeFontKey);
+    const activeCfg = getGlobalAppFontConfig(activeFontKey);
+    if (el.settingAppFontValue) {
+      el.settingAppFontValue.textContent = activeOpt ? activeOpt.label : (activeCfg.label || 'Mặc định');
+    }
+    if (el.settingAppFontNote) {
+      el.settingAppFontNote.textContent = activeCfg.note || 'Đồng nhất toàn web, sắc nét và chuẩn tiếng Việt – Jrai';
+    }
+  }
+
   function syncSettingsModalUI() {
     const s = state.appSettings || DEFAULT_APP_SETTINGS;
     const fontVal = sanitizeFontSize(s.fontSize);
@@ -4373,6 +4489,8 @@ import {
       const target = Number(btn.getAttribute('data-font-size'));
       btn.classList.toggle('active', Math.abs(target - fontVal) < 0.25);
     });
+
+    renderSettingsAppFontStrip();
 
     if (el.toggleSettingSnowfall) el.toggleSettingSnowfall.checked = Boolean(s.snowfall);
     if (el.toggleSettingReducedMotion) el.toggleSettingReducedMotion.checked = Boolean(s.reducedMotion);
@@ -4487,6 +4605,23 @@ import {
       const btn = e.target.closest('[data-font-size]');
       if (!btn) return;
       updateSettingField('fontSize', sanitizeFontSize(btn.getAttribute('data-font-size')));
+    });
+
+    el.settingsAppFontGroups?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-font-group]');
+      if (!btn) return;
+      state.activeFontPickerGroup = btn.getAttribute('data-font-group') || 'all';
+      renderSettingsAppFontStrip();
+    });
+    el.settingsAppFontStrip?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-app-font]');
+      if (!chip) return;
+      const chosenFont = sanitizeGlobalAppFont(chip.getAttribute('data-app-font'));
+      updateSettingField('appFont', chosenFont);
+      const nextChip = el.settingsAppFontStrip?.querySelector(`[data-app-font="${chosenFont}"]`);
+      try {
+        nextChip?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      } catch {}
     });
 
     el.toggleSettingSnowfall?.addEventListener('change', (e) => {
@@ -4823,7 +4958,7 @@ import {
       const speakBtn = row.querySelector('.btn-saved-word-speak');
       speakBtn?.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        pronounce(item.tiengJrai, dictEntry?.amThanhJrai || '', 'vi-VN', speakBtn);
+        pronounce(item.tiengJrai, dictEntry?.amThanhJrai || '', 'vi-VN', speakBtn, { isJrai: true, userInitiated: true });
       });
 
       row.querySelector('.btn-unsave-word')?.addEventListener('click', async (ev) => {
@@ -5772,8 +5907,24 @@ import {
     }
   }
 
+  function isSafeMediaUrl(raw) {
+    if (typeof raw !== 'string') return false;
+    const trimmed = raw.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('blob:')) return true;
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+    if (/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return true;
+    if (/^data:video\/(?:mp4|webm|quicktime);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }
+
   function openMediaLightbox(src) {
-    if (!src || !el.mediaLightboxModal || !el.mediaLightboxImg) return;
+    if (!isSafeMediaUrl(src) || !el.mediaLightboxModal || !el.mediaLightboxImg) return;
     el.mediaLightboxImg.src = src;
     showOverlay(el.mediaLightboxModal);
   }
@@ -6599,15 +6750,17 @@ import {
       const authorName = authorUser ? authorUser.name : (thread.authorName || 'Thành viên');
       const likesCount = Array.isArray(thread.likes) ? thread.likes.length : 0;
       const caption = String(thread.content || '').trim() || `#${thread.tag || 'thảo-luận'}`;
+      const safeVideoUrl = isSafeMediaUrl(entry.videoUrl) ? entry.videoUrl : '';
+      const safeImgUrl = isSafeMediaUrl(entry.imgUrl) ? entry.imgUrl : '';
       const mediaHtml = mode === 'video'
-        ? `
-          <video src="${escapeHTML(entry.videoUrl)}" preload="metadata" muted playsinline></video>
+        ? (safeVideoUrl ? `
+          <video src="${escapeHTML(safeVideoUrl)}" preload="metadata" muted playsinline></video>
           <span class="comm-sp-video-badge">
             <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             Video
           </span>
-        `
-        : `<img src="${escapeHTML(entry.imgUrl)}" alt="Ảnh bài đăng" loading="lazy" data-sp-lightbox="${escapeHTML(entry.imgUrl)}" />`;
+        ` : '')
+        : (safeImgUrl ? `<img src="${escapeHTML(safeImgUrl)}" alt="Ảnh bài đăng" loading="lazy" data-sp-lightbox="${escapeHTML(safeImgUrl)}" />` : '');
 
       return `
         <div class="comm-sp-media-card" data-sp-thread-id="${escapeHTML(thread.id)}">
@@ -8987,6 +9140,9 @@ import {
         if (el.lbPodiumRoot && !el.lbPodiumRoot.children.length) {
           renderLeaderboard();
         }
+        if (el.browseDictionaryList && !el.browseDictionaryList.children.length) {
+          renderBrowseList();
+        }
       } catch {}
     };
     if (typeof window.requestIdleCallback === 'function') {
@@ -9030,10 +9186,96 @@ import {
   }
 
   // ==========================================================================
-  // AUDIO PRONUNCIATION
+  // AUDIO PRONUNCIATION & FIRST-TIME JRAI AI VOICE NOTICE (5s LOCK)
   // ==========================================================================
-  function pronounce(text, audioUrl, lang = 'vi-VN', buttonEl = null) {
+  let jraiAudioNoticeRemaining = 0;
+  let jraiAudioNoticeInterval = 0;
+
+  function updateJraiAudioNoticeCountdownUI() {
+    const sec = Math.max(0, jraiAudioNoticeRemaining);
+    const unlocked = sec <= 0;
+    const progressPct = Math.min(100, Math.max(0, ((5 - sec) / 5) * 100));
+
+    if (el.jraiAudioNoticeCountdownBadge) {
+      el.jraiAudioNoticeCountdownBadge.textContent = unlocked ? 'Sẵn sàng' : `${sec}s`;
+    }
+    if (el.jraiAudioNoticeStatus) {
+      el.jraiAudioNoticeStatus.textContent = unlocked
+        ? 'Bạn có thể đóng thông báo hoặc đóng góp ngay bây giờ'
+        : 'Vui lòng đọc kỹ thông báo trước khi đóng';
+    }
+    if (el.jraiAudioNoticeProgressFill) {
+      el.jraiAudioNoticeProgressFill.style.width = `${progressPct}%`;
+    }
+    if (el.btnJraiAudioNoticeClose) {
+      el.btnJraiAudioNoticeClose.disabled = !unlocked;
+      el.btnJraiAudioNoticeClose.setAttribute('aria-disabled', String(!unlocked));
+      el.btnJraiAudioNoticeClose.textContent = unlocked ? 'Đã hiểu' : `Đã hiểu (${sec}s)`;
+    }
+    if (el.btnJraiAudioNoticeContribute) {
+      el.btnJraiAudioNoticeContribute.disabled = !unlocked;
+      el.btnJraiAudioNoticeContribute.setAttribute('aria-disabled', String(!unlocked));
+    }
+    if (unlocked) {
+      try {
+        localStorage.setItem(JRAI_AUDIO_NOTICE_SEEN_KEY, '1');
+      } catch {}
+    }
+  }
+
+  function maybeShowFirstJraiAudioNotice() {
+    if (!el.jraiAudioNoticeModal) return;
+    try {
+      if (localStorage.getItem(JRAI_AUDIO_NOTICE_SEEN_KEY) === '1') return;
+    } catch {}
+    if (isOverlayVisible(el.jraiAudioNoticeModal)) return;
+
+    if (jraiAudioNoticeInterval) {
+      clearInterval(jraiAudioNoticeInterval);
+      jraiAudioNoticeInterval = 0;
+    }
+    jraiAudioNoticeRemaining = 5;
+    updateJraiAudioNoticeCountdownUI();
+    showOverlay(el.jraiAudioNoticeModal);
+
+    jraiAudioNoticeInterval = setInterval(() => {
+      jraiAudioNoticeRemaining = Math.max(0, jraiAudioNoticeRemaining - 1);
+      updateJraiAudioNoticeCountdownUI();
+      if (jraiAudioNoticeRemaining <= 0) {
+        clearInterval(jraiAudioNoticeInterval);
+        jraiAudioNoticeInterval = 0;
+      }
+    }, 1000);
+  }
+
+  function closeJraiAudioNoticeModal(goToContribute = false) {
+    if (jraiAudioNoticeRemaining > 0) return false;
+    if (jraiAudioNoticeInterval) {
+      clearInterval(jraiAudioNoticeInterval);
+      jraiAudioNoticeInterval = 0;
+    }
+    try {
+      localStorage.setItem(JRAI_AUDIO_NOTICE_SEEN_KEY, '1');
+    } catch {}
+    animateHideOverlay(el.jraiAudioNoticeModal, () => {
+      if (goToContribute) {
+        switchTab('tab-account');
+        if (state.currentUser) {
+          switchAccountSubView('contribute');
+        } else {
+          showToast('Đăng nhập tài khoản để đóng góp từ vựng & âm thanh Jrai nhé!');
+        }
+      }
+    });
+    return true;
+  }
+
+  function pronounce(text, audioUrl, lang = 'vi-VN', buttonEl = null, options = {}) {
     if (!text && !audioUrl) return;
+
+    if (options && options.isJrai && options.userInitiated) {
+      maybeShowFirstJraiAudioNotice();
+    }
 
     if (buttonEl) {
       buttonEl.classList.add('speaking');
@@ -9371,7 +9613,7 @@ import {
       const speakBtn = e.target.closest('.btn-browse-speak');
       if (speakBtn) {
         e.stopPropagation();
-        pronounce(item.tiengJrai, item.amThanhJrai, 'vi-VN', speakBtn);
+        pronounce(item.tiengJrai, item.amThanhJrai, 'vi-VN', speakBtn, { isJrai: true, userInitiated: true });
         return;
       }
 
@@ -9567,7 +9809,7 @@ import {
 
       const speakBtn = card.querySelector('.btn-study-speak');
       speakBtn?.addEventListener('click', () => {
-        pronounce(word.tiengJrai, word.amThanhJrai, 'vi-VN', speakBtn);
+        pronounce(word.tiengJrai, word.amThanhJrai, 'vi-VN', speakBtn, { isJrai: true, userInitiated: true });
       });
 
       el.quizStudyList.appendChild(card);
@@ -9657,7 +9899,8 @@ import {
 
       const speakBtn = card.querySelector('.btn-test-speak');
       speakBtn?.addEventListener('click', () => {
-        pronounce(item.givenWord, item.hideSide === 'vi' ? item.word.amThanhJrai : '', 'vi-VN', speakBtn);
+        const isJrai = item.hideSide === 'vi';
+        pronounce(item.givenWord, isJrai ? item.word.amThanhJrai : '', 'vi-VN', speakBtn, { isJrai, userInitiated: true });
       });
 
       const inputEl = card.querySelector('.quiz-answer-input');
@@ -10004,6 +10247,12 @@ import {
       case 'sticker-picker-modal':
         animateHideOverlay(el.stickerPickerModal, null, 155, opts);
         return true;
+      case 'jrai-audio-notice-modal':
+        if (jraiAudioNoticeRemaining > 0) {
+          return true;
+        }
+        closeJraiAudioNoticeModal(false);
+        return true;
       case 'welcome-noel-modal':
         closeWelcomePopup(false);
         return true;
@@ -10088,6 +10337,7 @@ import {
     const order = [
       el.mediaLightboxModal,
       el.stickerPickerModal,
+      el.jraiAudioNoticeModal,
       el.welcomeNoelModal,
       el.settingsModal,
       el.adminUserEditModal,
@@ -10588,6 +10838,7 @@ import {
     panel.classList.remove(
       'is-leaving',
       'is-tab-animating',
+      'is-swiping',
       'tab-leave-forward',
       'tab-leave-backward',
       'tab-enter-forward',
@@ -10599,8 +10850,15 @@ import {
     panel.style.removeProperty('--tab-leave-scroll');
   }
 
+  function releaseMainContentMinHeight() {
+    if (el.mainContent) {
+      el.mainContent.style.minHeight = '';
+    }
+  }
+
   function switchTab(targetTabId, options = {}) {
     const recordHistory = options.recordHistory !== false;
+    const swipeStartX = Number.isFinite(options.swipeStartX) ? options.swipeStartX : 0;
     const prevTabId = state.activeTab;
     const changed = prevTabId !== targetTabId;
     if (recordHistory && prevTabId && changed) {
@@ -10645,6 +10903,13 @@ import {
       if (panel.id === targetTabId) nextPanel = panel;
     });
 
+    const prevVisibleHeight = prevPanel ? prevPanel.offsetHeight : 0;
+    if (el.mainContent && changed && prevVisibleHeight > 0) {
+      el.mainContent.style.minHeight = `${prevVisibleHeight}px`;
+    } else {
+      releaseMainContentMinHeight();
+    }
+
     state.activeTab = targetTabId;
 
     el.tabPanels.forEach(panel => {
@@ -10673,60 +10938,217 @@ import {
 
       if (hasDirectionalPrev) {
         prevPanel.classList.add('is-leaving', 'is-tab-animating');
-        if (prevScrollY > 0) {
-          prevPanel.style.transform = `translate3d(0, -${prevScrollY}px, 0)`;
-        }
+        const initOpacity = swipeStartX ? Math.max(0.72, 1 - Math.abs(swipeStartX) / 360) : 1;
+        prevPanel.style.opacity = String(initOpacity);
+        prevPanel.style.transform = `translate3d(${swipeStartX.toFixed(1)}px, ${prevScrollY > 0 ? -prevScrollY : 0}px, 0)`;
       }
 
-      // Render lazy content while nextPanel is invisible so animation frames stay 100% stutter-free
+      // Render lazy content while nextPanel is opacity:0 so browser promotes GPU layers cleanly before frame 0
       ensureTabPanelRendered(targetTabId);
 
       tabTransitionRaf = requestAnimationFrame(() => {
-        tabTransitionRaf = 0;
-        const enterX = hasDirectionalPrev ? (direction > 0 ? 34 : -34) : 0;
-        const enterY = hasDirectionalPrev ? 0 : 10;
-        const enterAnim = nextPanel.animate(
-          [
-            { opacity: 0, transform: `translate3d(${enterX}px, ${enterY}px, 0)` },
-            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-          ],
-          {
-            duration: hasDirectionalPrev ? 350 : 260,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            fill: 'both'
-          }
-        );
-        nextPanel.style.opacity = '';
-        activeTabAnims.push(enterAnim);
-        enterAnim.finished.catch(() => {}).finally(() => {
-          try { enterAnim.cancel(); } catch {}
-          nextPanel.classList.remove('is-tab-animating');
-        });
-
-        if (hasDirectionalPrev) {
-          const leaveX = direction > 0 ? -24 : 24;
-          const leaveY = prevScrollY > 0 ? -prevScrollY : 0;
-          const leaveAnim = prevPanel.animate(
+        tabTransitionRaf = requestAnimationFrame(() => {
+          tabTransitionRaf = 0;
+          const enterX = hasDirectionalPrev ? (direction > 0 ? 38 : -38) : 0;
+          const enterY = hasDirectionalPrev ? 0 : 10;
+          const enterAnim = nextPanel.animate(
             [
-              { opacity: 1, transform: `translate3d(0, ${leaveY}px, 0)` },
-              { opacity: 0, transform: `translate3d(${leaveX}px, ${leaveY}px, 0)` }
+              { opacity: 0, transform: `translate3d(${enterX}px, ${enterY}px, 0)` },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
             ],
             {
-              duration: 270,
-              easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+              duration: hasDirectionalPrev ? 340 : 250,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
               fill: 'both'
             }
           );
-          activeTabAnims.push(leaveAnim);
-          leaveAnim.finished.catch(() => {}).finally(() => {
-            try { leaveAnim.cancel(); } catch {}
-            cleanupTabPanelTransitionState(prevPanel);
+          nextPanel.style.opacity = '';
+          activeTabAnims.push(enterAnim);
+          enterAnim.finished.catch(() => {}).finally(() => {
+            try { enterAnim.cancel(); } catch {}
+            nextPanel.classList.remove('is-tab-animating');
+            releaseMainContentMinHeight();
           });
-        }
+
+          if (hasDirectionalPrev) {
+            const leaveX = direction > 0 ? -28 : 28;
+            const leaveY = prevScrollY > 0 ? -prevScrollY : 0;
+            const leaveStartOpacity = swipeStartX ? Math.max(0.72, 1 - Math.abs(swipeStartX) / 360) : 1;
+            const leaveAnim = prevPanel.animate(
+              [
+                { opacity: leaveStartOpacity, transform: `translate3d(${swipeStartX.toFixed(1)}px, ${leaveY}px, 0)` },
+                { opacity: 0, transform: `translate3d(${leaveX}px, ${leaveY}px, 0)` }
+              ],
+              {
+                duration: 260,
+                easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+                fill: 'both'
+              }
+            );
+            prevPanel.style.opacity = '';
+            activeTabAnims.push(leaveAnim);
+            leaveAnim.finished.catch(() => {}).finally(() => {
+              try { leaveAnim.cancel(); } catch {}
+              cleanupTabPanelTransitionState(prevPanel);
+            });
+          }
+        });
       });
     } else {
+      releaseMainContentMinHeight();
       ensureTabPanelRendered(targetTabId);
     }
+  }
+
+  function hasBlockingOverlayForSwipe() {
+    if (state.jraiKbOpen) return true;
+    const modals = [
+      el.mediaLightboxModal,
+      el.stickerPickerModal,
+      el.jraiAudioNoticeModal,
+      el.welcomeNoelModal,
+      el.settingsModal,
+      el.adminUserEditModal,
+      el.profileCustomizeModal,
+      el.adminUserModal,
+      el.userProfileModal,
+      el.notificationsModal,
+      el.threadLikesModal,
+      el.savedWordsModal,
+      el.followingAccountsModal,
+      el.friendsModal,
+      el.feedDrawerModal,
+      el.messagesPage,
+      el.threadDetailPage,
+      el.communitySearchPage
+    ];
+    return modals.some(node => isOverlayVisible(node));
+  }
+
+  function isTargetSwipeBlocked(target, stopEl) {
+    if (!target || !(target instanceof Element)) return false;
+    if (target.closest('input, textarea, select, option, [contenteditable="true"], .thread-media-carousel, .comm-tag-filter-row, .quick-tags, .app-font-strip, .jrai-keyboard-dock, .bottom-nav')) {
+      return true;
+    }
+    let cur = target;
+    while (cur && cur !== stopEl && cur !== document.body) {
+      const style = window.getComputedStyle(cur);
+      if ((style.overflowX === 'auto' || style.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 6) {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  function initTabSwipeNavigation() {
+    const mainEl = el.mainContent || document.querySelector('.main-content');
+    if (!mainEl) return;
+
+    const swipe = {
+      active: false,
+      locked: null,
+      startX: 0,
+      startY: 0,
+      startTime: 0,
+      lastDx: 0,
+      panel: null,
+      canPrev: false,
+      canNext: false
+    };
+
+    mainEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || isMotionReduced() || hasBlockingOverlayForSwipe()) return;
+      if (isTargetSwipeBlocked(e.target, mainEl)) return;
+      const idx = TAB_ORDER.indexOf(state.activeTab);
+      const panel = document.getElementById(state.activeTab);
+      if (idx < 0 || !panel) return;
+      swipe.active = true;
+      swipe.locked = null;
+      swipe.startX = e.touches[0].clientX;
+      swipe.startY = e.touches[0].clientY;
+      swipe.startTime = performance.now();
+      swipe.lastDx = 0;
+      swipe.panel = panel;
+      swipe.canPrev = idx > 0;
+      swipe.canNext = idx < TAB_ORDER.length - 1;
+    }, { passive: true });
+
+    mainEl.addEventListener('touchmove', (e) => {
+      if (!swipe.active || e.touches.length !== 1 || !swipe.panel) return;
+      const dx = e.touches[0].clientX - swipe.startX;
+      const dy = e.touches[0].clientY - swipe.startY;
+      if (swipe.locked === null) {
+        if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
+          swipe.locked = 'vertical';
+          swipe.active = false;
+          return;
+        }
+        if (Math.abs(dx) > 18 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          swipe.locked = 'horizontal';
+          swipe.panel.classList.add('is-swiping');
+        } else {
+          return;
+        }
+      }
+      if (swipe.locked !== 'horizontal') return;
+      const atEdge = (dx > 0 && !swipe.canPrev) || (dx < 0 && !swipe.canNext);
+      const factor = atEdge ? 0.18 : 0.52;
+      const clampedDx = Math.max(-135, Math.min(135, dx * factor));
+      swipe.lastDx = clampedDx;
+      swipe.panel.style.transform = `translate3d(${clampedDx.toFixed(1)}px, 0, 0)`;
+      swipe.panel.style.opacity = String(Math.max(0.72, 1 - Math.abs(clampedDx) / 360));
+    }, { passive: true });
+
+    const finishSwipe = () => {
+      if (!swipe.active) return;
+      const panel = swipe.panel;
+      const wasHoriz = swipe.locked === 'horizontal';
+      const dx = swipe.lastDx;
+      const dt = Math.max(1, performance.now() - swipe.startTime);
+      const velocity = Math.abs(dx) / dt;
+      swipe.active = false;
+      swipe.locked = null;
+      swipe.lastDx = 0;
+      swipe.panel = null;
+      if (!wasHoriz || !panel) return;
+
+      const curIdx = TAB_ORDER.indexOf(state.activeTab);
+      const shouldCommit = Math.abs(dx) > 46 || (Math.abs(dx) > 22 && velocity > 0.30);
+      if (shouldCommit && dx < 0 && curIdx >= 0 && curIdx < TAB_ORDER.length - 1) {
+        panel.classList.remove('is-swiping');
+        switchTab(TAB_ORDER[curIdx + 1], { swipeStartX: dx });
+        return;
+      }
+      if (shouldCommit && dx > 0 && curIdx > 0) {
+        panel.classList.remove('is-swiping');
+        switchTab(TAB_ORDER[curIdx - 1], { swipeStartX: dx });
+        return;
+      }
+
+      if (typeof panel.animate === 'function') {
+        const startOp = Number(panel.style.opacity || 1);
+        const snapAnim = panel.animate(
+          [
+            { transform: `translate3d(${dx.toFixed(1)}px, 0, 0)`, opacity: startOp },
+            { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+          ],
+          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        panel.style.transform = '';
+        panel.style.opacity = '';
+        snapAnim.finished.catch(() => {}).finally(() => {
+          panel.classList.remove('is-swiping');
+        });
+      } else {
+        panel.style.transform = '';
+        panel.style.opacity = '';
+        panel.classList.remove('is-swiping');
+      }
+    };
+
+    mainEl.addEventListener('touchend', finishSwipe, { passive: true });
+    mainEl.addEventListener('touchcancel', finishSwipe, { passive: true });
   }
 
   // ==========================================================================
@@ -11182,8 +11604,8 @@ import {
     el.btnSpeakSource?.addEventListener('click', () => {
       const q = el.searchInput?.value.trim();
       if (!q) return;
-      const isViToJrai = state.direction === 'vi-jrai';
-      pronounce(q, '', isViToJrai ? 'vi-VN' : 'vi-VN', el.btnSpeakSource);
+      const isJrai = state.direction === 'jrai-vi';
+      pronounce(q, '', 'vi-VN', el.btnSpeakSource, { isJrai, userInitiated: true });
     });
 
     el.btnSpeakTarget?.addEventListener('click', () => {
@@ -11191,14 +11613,14 @@ import {
       const isViToJrai = state.direction === 'vi-jrai';
       const text = isViToJrai ? state.currentMatchedWord.tiengJrai : state.currentMatchedWord.tiengViet;
       const audioUrl = isViToJrai ? state.currentMatchedWord.amThanhJrai : state.currentMatchedWord.amThanhViet;
-      pronounce(text, audioUrl, isViToJrai ? 'vi-VN' : 'vi-VN', el.btnSpeakTarget);
+      pronounce(text, audioUrl, 'vi-VN', el.btnSpeakTarget, { isJrai: isViToJrai, userInitiated: true });
     });
 
     el.btnSpeakExample?.addEventListener('click', () => {
       if (!state.currentMatchedWord) return;
       const isViToJrai = state.direction === 'vi-jrai';
       const example = isViToJrai ? state.currentMatchedWord.viDuJrai : state.currentMatchedWord.viDuViet;
-      pronounce(example, '', isViToJrai ? 'vi-VN' : 'vi-VN', el.btnSpeakExample);
+      pronounce(example, '', 'vi-VN', el.btnSpeakExample, { isJrai: isViToJrai, userInitiated: true });
     });
 
     el.btnCopyTarget?.addEventListener('click', () => {
@@ -11578,6 +12000,14 @@ import {
       }
     });
 
+    el.btnJraiAudioNoticeClose?.addEventListener('click', () => closeJraiAudioNoticeModal(false));
+    el.btnJraiAudioNoticeContribute?.addEventListener('click', () => closeJraiAudioNoticeModal(true));
+    el.jraiAudioNoticeModal?.addEventListener('click', (e) => {
+      if (e.target === el.jraiAudioNoticeModal && jraiAudioNoticeRemaining <= 0) {
+        closeJraiAudioNoticeModal(false);
+      }
+    });
+
     // 4. Learn Tab (Browse & Quiz)
     el.browseFilterInput?.addEventListener('input', debouncedBrowse);
     el.browseCategorySelect?.addEventListener('change', renderBrowseList);
@@ -11668,6 +12098,7 @@ import {
     renderBrandLogoSystem(false);
     initAppSettings();
     initBottomNavController();
+    initTabSwipeNavigation();
     initViewportKeyboardLock();
     initJraiKeyboard();
     initWelcomePopup();

@@ -1,28 +1,19 @@
-# Security Audit Report: AUTH_MIDDLEWARE
+# AUTH_MIDDLEWARE Security Report
 
-**Date**: 2026-11-28  
-**Category**: 3. AUTH_MIDDLEWARE  
-**Status**: PASS  
-
-## Scope Investigated
-- Project entry points: `index.html`, `admin.html`, `vite.config.ts`, `package.json`
-- Auth & admin verification logic: `src/firebase-client.ts`, `src/admin.ts`, `app.js`, `firestore.rules`
+## Status: PASS (fixed 2026-12-18)
 
 ## Findings
-1. **No Custom Backend HTTP API Routes**:
-   - JraiFast is a pure client-side Vite SPA (`vite build`) without an Express server or `/api/*` endpoints.
-   - All data mutations and private reads communicate directly with Firebase Authentication and Cloud Firestore over HTTPS, where `firestore.rules` serves as the authoritative server-side enforcement layer before any read or write completes.
-2. **Exhaustive Endpoint / Collection Protection Inventory**:
-   - `/users/{userId}/private/{docId}` (Private Email/Phone): Protected (`isOwner(userId) || isAdmin()`).
-   - `/users/{userId}/favorites/{wordId}`: Protected (`isOwner(userId)` for create; `isOwner || isAdmin` for read/delete).
-   - `/users/{userId}/quiz_attempts/{attemptId}`: Protected (`isOwner(userId)` for create; `isOwner || isAdmin` for read/delete).
-   - `/admins/{adminId}`: Protected (`isOwner(adminId) || isAdmin()` for `get`; `isRootAdminEmail()` for `list`; `isAdmin()` for write).
-   - `/custom_badges/{badgeId}`: Admin-only for `create`/`update`/`delete` (`isAdmin()`).
-   - `/users/{userId}`: Self-create (`role == 'user'`, 0 points) or `isAdmin()`; admin fields (`role`, `badges`, `suppressedAutoBadges`, arbitrary points) require `isAdmin()`.
-   - `/custom_words/{wordId}`, `/threads/{threadId}`, `/follows/{followId}`: All mutations require `isSignedIn()` (or `isAdmin()`).
-   - `/admin.html` Admin Portal UI Gate (`src/admin.ts:1242-1258`): Verifies `checkIsFirebaseAdmin(fbUser)` (requires `fbUser.emailVerified === true` and root admin email or `/admins/{uid}` membership) before mounting subscriptions or showing dashboard controls.
+- Previously, `POST /api/moderate` in `server.ts` had no authentication middleware, allowing any anonymous caller to send requests to the Gemini moderation proxy.
+- Client helper `moderatePostContent()` in `src/firebase-client.ts` did not attach a Firebase ID token.
 
-## Verification Checklist
-- [x] Every protected mutation and private read enforces server-side auth in `firestore.rules` before execution.
-- [x] Admin operations check verified admin status server-side (`isAdmin()` / `isRootAdminEmail()`) as well as in the Admin UI gate.
-- [x] No backend API route exists that bypasses authentication.
+## What's at risk
+An attacker could spam `/api/moderate` with large payloads to exhaust the server's `GEMINI_API_KEY` quota or cause unexpected billing charges.
+
+## What's already secure
+- All Firestore database reads/writes are enforced via `firestore.rules` with `request.auth != null`, owner checks, and admin role verification.
+- Frontend admin dashboard (`admin.html` / `src/admin.ts`) verifies admin status via Firebase Auth.
+
+## Recommendations (Completed)
+- Added `requireAuth` middleware running **before** the `/api/moderate` route handler in `server.ts`, verifying `Authorization: Bearer <idToken>` against Firebase Identity Toolkit `accounts:lookup` with a 60-second SHA-256-keyed cache.
+- Updated `moderatePostContent()` in `src/firebase-client.ts` to skip calling the server when signed out and attach `Authorization: Bearer ${idToken}` when signed in.
+- Unauthenticated and invalid-token requests now return `401 {"error":"Authentication required"}` / `{"error":"Invalid or expired session"}`.

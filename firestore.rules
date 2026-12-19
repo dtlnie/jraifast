@@ -405,7 +405,14 @@ service cloud.firestore {
           'poster',
           'bubble',
           'deco',
-          'squeeze'
+          'squeeze',
+          'app_ios_threads',
+          'app_tiktok',
+          'app_discord',
+          'app_duolingo',
+          'app_spotify',
+          'app_youtube',
+          'app_notion'
         ] &&
         isValidId(data.updatedBy) &&
         data.updatedAt is timestamp;

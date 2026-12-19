@@ -1240,11 +1240,19 @@ export async function moderatePostContent(payload: {
   videoFrames?: string[];
 }): Promise<{ flagged: boolean; reason: string; category: string }> {
   try {
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      return { flagged: false, reason: '', category: 'ok' };
+    }
+    const idToken = await currentUser.getIdToken();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 14000);
     const res = await fetch('/api/moderate', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      },
       body: JSON.stringify({
         text: (payload.text || '').slice(0, 1000),
         images: (payload.images || []).slice(0, 4),
@@ -5087,7 +5095,14 @@ export type GlobalAppFontKey =
   | 'poster'
   | 'bubble'
   | 'deco'
-  | 'squeeze';
+  | 'squeeze'
+  | 'app_ios_threads'
+  | 'app_tiktok'
+  | 'app_discord'
+  | 'app_duolingo'
+  | 'app_spotify'
+  | 'app_youtube'
+  | 'app_notion';
 
 export interface GlobalAppFontOption {
   key: GlobalAppFontKey;
@@ -5101,51 +5116,107 @@ export interface GlobalAppFontOption {
 export const GLOBAL_APP_FONTS: GlobalAppFontOption[] = [
   {
     key: 'be_vietnam_pro',
-    label: 'Be Vietnam Pro (Mặc định)',
+    label: 'Mặc định',
     category: 'sans',
     fontFamily: "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     headingFamily: "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    note: 'Đồng nhất toàn web, sắc nét và chuẩn tiếng Việt'
+    note: 'Đồng nhất toàn web, sắc nét và chuẩn tiếng Việt – Jrai'
   },
   {
     key: 'editor',
     label: 'Editor',
     category: 'special',
-    fontFamily: "'Space Mono', 'JetBrains Mono', ui-monospace, monospace",
-    headingFamily: "'Space Mono', 'JetBrains Mono', ui-monospace, monospace",
+    fontFamily: "'Space Mono', 'JetBrains Mono', 'Be Vietnam Pro', ui-monospace, monospace",
+    headingFamily: "'Space Mono', 'JetBrains Mono', 'Be Vietnam Pro', ui-monospace, monospace",
     note: 'Phong cách máy đánh chữ biên tập rõ nét'
   },
   {
     key: 'poster',
     label: 'Poster',
     category: 'serif',
-    fontFamily: "'Fraunces', 'Lora', Georgia, serif",
-    headingFamily: "'Fraunces', 'Lora', Georgia, serif",
-    note: 'Chữ có chân bo tròn đậm nổi bật kiểu Poster'
+    fontFamily: "'Fraunces', 'Lora', 'Be Vietnam Pro', Georgia, serif",
+    headingFamily: "'Fraunces', 'Lora', 'Be Vietnam Pro', Georgia, serif",
+    note: 'Chữ có chân bo tròn đậm nổi bật'
   },
   {
     key: 'bubble',
     label: 'Bubble',
     category: 'rounded',
-    fontFamily: "'DynaPuff', 'Baloo 2', 'Fredoka', -apple-system, sans-serif",
-    headingFamily: "'DynaPuff', 'Baloo 2', 'Fredoka', -apple-system, sans-serif",
+    fontFamily: "'DynaPuff', 'Baloo 2', 'Fredoka', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'DynaPuff', 'Baloo 2', 'Fredoka', 'Be Vietnam Pro', -apple-system, sans-serif",
     note: 'Bong bóng tròn mũm vui tươi sinh động'
   },
   {
     key: 'deco',
     label: 'Deco',
     category: 'rounded',
-    fontFamily: "'Comfortaa', 'Quicksand', -apple-system, sans-serif",
-    headingFamily: "'Comfortaa', 'Quicksand', -apple-system, sans-serif",
+    fontFamily: "'Comfortaa', 'Quicksand', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'Comfortaa', 'Quicksand', 'Be Vietnam Pro', -apple-system, sans-serif",
     note: 'Nét thanh hình học tối giản thoáng mắt'
   },
   {
     key: 'squeeze',
     label: 'SQUEEZE',
     category: 'special',
-    fontFamily: "'Anton', 'Oswald', -apple-system, sans-serif",
-    headingFamily: "'Anton', 'Oswald', -apple-system, sans-serif",
+    fontFamily: "'Anton', 'Oswald', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'Anton', 'Oswald', 'Be Vietnam Pro', -apple-system, sans-serif",
     note: 'Nén cao siêu đậm gây ấn tượng mạnh'
+  },
+  {
+    key: 'app_ios_threads',
+    label: 'Gọn',
+    category: 'sans',
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Be Vietnam Pro', sans-serif",
+    headingFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Be Vietnam Pro', sans-serif",
+    note: 'Nét gọn thanh chuẩn xác, dễ nhìn trên mọi màn hình'
+  },
+  {
+    key: 'app_tiktok',
+    label: 'Mượt',
+    category: 'sans',
+    fontFamily: "'Plus Jakarta Sans', 'DM Sans', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'Plus Jakarta Sans', 'DM Sans', 'Be Vietnam Pro', -apple-system, sans-serif",
+    note: 'Hiện đại, tròn gọn năng động và mượt mắt'
+  },
+  {
+    key: 'app_discord',
+    label: 'Êm',
+    category: 'sans',
+    fontFamily: "'Outfit', 'Nunito', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'Outfit', 'Nunito', 'Be Vietnam Pro', -apple-system, sans-serif",
+    note: 'Hình học bo nhẹ thân thiện, dễ đọc lâu'
+  },
+  {
+    key: 'app_duolingo',
+    label: 'Tròn',
+    category: 'rounded',
+    fontFamily: "'Nunito', 'Baloo 2', 'Quicksand', 'Be Vietnam Pro', sans-serif",
+    headingFamily: "'Nunito', 'Baloo 2', 'Quicksand', 'Be Vietnam Pro', sans-serif",
+    note: 'Bo tròn vui tươi, dịu mắt khi học từ vựng'
+  },
+  {
+    key: 'app_spotify',
+    label: 'Sắc',
+    category: 'sans',
+    fontFamily: "'DM Sans', 'Montserrat', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'DM Sans', 'Montserrat', 'Be Vietnam Pro', -apple-system, sans-serif",
+    note: 'Sắc nét cân đối, khoảng chữ thoáng đãng'
+  },
+  {
+    key: 'app_youtube',
+    label: 'Thẳng',
+    category: 'sans',
+    fontFamily: "'Roboto', 'Inter', 'Be Vietnam Pro', -apple-system, sans-serif",
+    headingFamily: "'Roboto', 'Inter', 'Be Vietnam Pro', -apple-system, sans-serif",
+    note: 'Nét thẳng rõ ràng, tra cứu nhanh gọn'
+  },
+  {
+    key: 'app_notion',
+    label: 'Sách',
+    category: 'serif',
+    fontFamily: "'Lora', 'Be Vietnam Pro', Georgia, serif",
+    headingFamily: "'Lora', 'Be Vietnam Pro', Georgia, serif",
+    note: 'Chữ có chân biên tập gọn gàng thanh lịch'
   },
   {
     key: 'plus_jakarta',
@@ -5302,7 +5373,7 @@ export const GLOBAL_APP_FONTS: GlobalAppFontOption[] = [
 ];
 
 export const GOOGLE_FONTS_ALL_STYLESHEET_URL =
-  'https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Comfortaa:wght@400;500;600;700&family=DynaPuff:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Pacifico&family=Patrick+Hand&family=Philosopher:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap';
+  'https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Comfortaa:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=DynaPuff:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Patrick+Hand&family=Philosopher:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700;900&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap';
 
 export function sanitizeGlobalAppFont(val: unknown): GlobalAppFontKey {
   const found = GLOBAL_APP_FONTS.find(f => f.key === val);
